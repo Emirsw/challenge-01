@@ -56,8 +56,6 @@ python3 src/degerlendir_tam.py --cpu --test-seti test-seti --sonuc cpu-sonuc.jso
 
 ## Sonuçlar
 
-15 Aralık 2026’da fiziksel O1’de Ubuntu 24.04 ve Edge AI 11.0 ile 666 görsellik iç test seti tam kare olarak TIDL INT8 üzerinde yeniden ölçüldü. Skor eşiği 0,05, değerlendirme IoU eşiği 0,50 idi. Her görselde bir TIDL çağrısı doğrulandı. [Kartın ürettiği 666 görsellik sonuç dosyası](docs/olcumler/ic-test-666-tam-kare-sonuc.json)
-
 | Ölçüm | Değer |
 |---|---:|
 | mAP@0.5 (çukur, kasis) | **0,650** |
@@ -65,7 +63,7 @@ python3 src/degerlendir_tam.py --cpu --test-seti test-seti --sonuc cpu-sonuc.jso
 | FPS | 47,86 |
 | Gecikme ortalama / p95 (ms) | 20,9 / 24,2 |
 
-Ölçüm, T3 Gemstone O1 kartında Ubuntu 24.04 ve Edge AI 11.0 ortamında yapıldı. YOLOX-Nano-Lite modeli AM67A/TIDL üzerinde INT8 biçiminde, 416×416 giriş çözünürlüğüyle çalıştırıldı. İç test setindeki 666 görsel tam kare yöntemiyle işlendi ve her görsel için bir TIDL çıkarım çağrısı yapıldı. Skor eşiği 0,05, mAP değerlendirmesindeki IoU eşiği 0,50 olarak kullanıldı.
+Ölçüm 15 Aralık 2026’da T3 Gemstone O1 kartında Ubuntu 24.04 ve Edge AI 11.0 ortamında yapıldı. YOLOX-Nano-Lite modeli AM67A/TIDL üzerinde INT8 biçiminde, 416×416 giriş çözünürlüğüyle çalıştırıldı. İç test setindeki 666 görsel tam kare yöntemiyle işlendi ve her görsel için bir TIDL çıkarım çağrısı yapıldı. Skor eşiği 0,05, mAP değerlendirmesindeki IoU eşiği 0,50 olarak kullanıldı. [Kartın ürettiği 666 görsellik sonuç dosyası](docs/olcumler/ic-test-666-tam-kare-sonuc.json)
 
 ## Demo videosu
 
