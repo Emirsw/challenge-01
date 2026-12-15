@@ -66,4 +66,8 @@ Tam kare, bu pilotta çukur sınıfına katkı sağladı. Üç ek pencere daha �
 
 15 Aralık 2026’da resmî betik fiziksel O1 üzerinde 0,05 skor eşiğiyle çevrimdışı çalıştı. Sekiz fotoğrafta mAP@0.5 **0,135**, çukur AP **0,271** ve kasis AP **0,000**. Önceki 15 pencereli sonuç **0,000** idi. Yukarıdaki 0,30 eşikli yöntem karşılaştırması ayrı bir tanı koşusudur. 49,2 FPS kaydı da yalnızca ön işleme ve tek model çağrısını zamanlayan ayrı hız profilidir. [Resmî tam kare pilot sonucu](olcumler/juri-pilot-tam-kare-sonuc.json) · [Tek model çağrısı profili](olcumler/yolox-hiz-profili.json)
 
-666 görsellik iç test için takım, tam kare TIDL INT8 ve 0,05 skor eşiğinde mAP@0.5 0,650 (çukur 0,378, kasis 0,921), 48,9 FPS ve 20,5 ms bildirdi. Önceki pencereli iç test için bildirilen mAP@0.5 %0,6. Her iki iç testin ham çıktısı ve tarihi doğrulanamadı.
+### 666 görsellik iç test, 15 Aralık 2026
+
+Fiziksel O1 üzerinde Ubuntu 24.04 ve Edge AI 11.0 ile mevcut tam kare değerlendirici, `/home/gemstone/test666` setinde TIDL INT8 kullanılarak yeniden çalıştırıldı. Skor eşiği 0,05 idi. 666 görselde 1.231 etiket (655 çukur, 258 kasis, 318 araç) ve 666 TIDL çağrısı vardı. Sonuç: mAP@0.5 **0,649640**, çukur AP **0,378424**, kasis AP **0,920855**, **47,86 FPS**, ortalama **20,89 ms**, p95 **24,24 ms**. [Kartın ürettiği ham sonuç](olcumler/ic-test-666-tam-kare-sonuc.json)
+
+Sette eksik görsel, yinelenen görsel adı ve geçersiz görüntü kimliğine bağlı etiket bulunmadı. Etiket dosyasının SHA-256 özeti `6ede490aa4c4b38a43aee71bf784c3f1dc5b38591f74f000d3a0d06e95a5d1a1`; ONNX dosyasının özeti `eb8f6b0b3508e985c6ad5c92a111228e0bf10f172624067dfffd863c1cc46879`. Eğitim ve doğrulama arşivlerine karşı görsel örtüşme taraması yapılmadığı için setin bağımsızlığı henüz doğrulanmadı. Takımın önceki aynı set beyanı 48,9 FPS ve 20,5 ms idi; o koşunun ham çıktısı ve tarihi repoda yok. Önceki pencereli iç test için bildirilen mAP@0.5 %0,6; onun da ham çıktısı ve tarihi doğrulanamadı.

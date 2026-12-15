@@ -54,20 +54,20 @@ python3 src/degerlendir_tam.py --cpu --test-seti test-seti --sonuc cpu-sonuc.jso
 
 ## Sonuçlar
 
-Resmî betik 15 Aralık 2026’da fiziksel O1’de Ubuntu 24.04 ve Edge AI 11.0 ile çevrimdışı çalıştı. Pilot set repodaki sekiz fotoğraftır. Her fotoğraf tam kare olarak TIDL INT8 ile işlendi. Betik, modelin döndürdüğü kutulara 0,05 skor eşiği uyguladı. Değerlendirme IoU eşiği 0,50 idi. [Kartın ürettiği sonuc.json](docs/olcumler/juri-pilot-tam-kare-sonuc.json)
+15 Aralık 2026’da fiziksel O1’de Ubuntu 24.04 ve Edge AI 11.0 ile 666 görsellik iç test seti tam kare olarak TIDL INT8 üzerinde yeniden ölçüldü. Skor eşiği 0,05, değerlendirme IoU eşiği 0,50 idi. Her görselde bir TIDL çağrısı doğrulandı. [Kartın ürettiği 666 görsellik sonuç dosyası](docs/olcumler/ic-test-666-tam-kare-sonuc.json)
 
 | Ölçüm | Değer |
 |---|---:|
-| mAP@0.5 (çukur, kasis) | **0,135** |
-| Çukur AP@0.5 / kasis AP@0.5 | 0,271 / 0,000 |
-| FPS | 39,74 |
-| Gecikme ortalama / p95 (ms) | 25,2 / 34,6 |
+| mAP@0.5 (çukur, kasis) | **0,650** |
+| Çukur AP@0.5 / kasis AP@0.5 | 0,378 / 0,921 |
+| FPS | 47,86 |
+| Gecikme ortalama / p95 (ms) | 20,9 / 24,2 |
 
-Kasis AP’si pilot sette sıfır kaldı. Önceki 15 pencereli pilot ölçümünde mAP@0.5 **0,000** idi. Sonuçlar aynı küçük pilot set üzerindeki iki farklı yönteme aittir. [Eski pilot sonucu](docs/olcumler/juri-pilot-sonuc.json)
+Repodaki sekiz farklı pilot fotoğrafta aynı tam kare yöntemle mAP@0.5 **0,135** ölçüldü; kasis AP’si **0,000** kaldı. İç test ve pilot set farklı örneklerden oluşur; iç testin eğitim ve doğrulama arşivleriyle görsel örtüşmesi henüz bağımsız olarak denetlenmedi. Önceki 15 pencereli pilot ölçümünde mAP@0.5 **0,000** idi. [Tam kare pilot sonucu](docs/olcumler/juri-pilot-tam-kare-sonuc.json) · [Eski pilot sonucu](docs/olcumler/juri-pilot-sonuc.json)
 
 Aynı pilot setin bilgisayardaki ONNX Runtime CPU kontrolünde mAP@0.5 **0,203** ölçüldü. Bu çalışma farklı donanım ve sayısal çalışma ortamı kullandığı için O1 hız kazanımı hesaplanmadı. [Yerel CPU sonucu](docs/olcumler/juri-pilot-tam-kare-cpu-yerel.json)
 
-Ayrı 666 görsellik iç test için takımın bildirdiği tam kare TIDL INT8 sonuçları mAP@0.5 **0,650**, çukur AP **0,378**, kasis AP **0,921**, **48,9 FPS** ve ortalama **20,5 ms**. Skor eşiği 0,05. Bu koşunun ham çıktısı ve tarihi repoda doğrulanamadı. [Ölçüm ayrıntıları](docs/gelistirme-olcumleri.md) · [Teslim denetimi](docs/teslim-denetimi.md)
+Bu 666 görsellik koşu, takımın daha önce bildirdiği 48,9 FPS ve 20,5 ms ölçümünden ayrı bir yeniden ölçümdür. Yeni ölçümün ham çıktısı yukarıdadır. [Ölçüm ayrıntıları](docs/gelistirme-olcumleri.md) · [Teslim denetimi](docs/teslim-denetimi.md)
 
 ## Demo videosu
 

@@ -25,11 +25,11 @@ TI edgeai-yolox kodu Apache-2.0. İndirilen başlangıç ağırlığının dosya
 - En büyük dosyalar PyTorch ağırlığı (18,2 MB), ONNX (10,2 MB) ve TIDL ağ ikilisi (4,0 MB). Bunların her biri bir teslim veya yeniden üretim işlevine sahip. Statik denetim büyük dosya uyarısı vermedi.
 - Ham IMU CSV ve eski ölçüm JSON’ları geliştirme kanıtı. İleride teslimin okunabilirliği için ikincil sonuçlar tek bir dizinde tutulabilir.
 - canli_izle.py ve yolox_test.py önceki Model Zoo tabanlı araçlardır. parcali_test.py ve degerlendir.py parçalı pilotu yeniden üretmeye yarar. Sentetik model, ilgili betikler ve indir.txt.ornek de mevcut teslim çıkarımının dışındadır. Kullanım yerleri ayrıştırılmadan silinmemeli.
-- 666 görsellik iç testin ham çıktısı ve tarihi doğrulanamadı. Önceki %0,6 ve güncel %65,0 değerleri takım beyanı olarak etiketlendi. Jüri pilotunun yeni ham çıktısı ekli.
+- 666 görsellik iç test 15 Aralık 2026’da fiziksel kartta yeniden ölçüldü; ham sonuç ve kullanılan model ile etiket dosyasının özetleri kaydedildi. Önceki pencereli %0,6 değerinin ham çıktısı ve tarihi hâlâ doğrulanamadı. Jüri pilotunun ham çıktısı ayrı tutuluyor.
 
 ## Elle yapılacaklar
 
 - Ubuntu 22.04 referans O1 ortamında temiz klonla çevrimdışı resmî komutu yeniden çalıştırın. Çıktı, sürümler ve günlükler saklanmalı.
-- Kaggle eğitim kaydı ve 666 görsellik iç testin ham çıktısını, koşu tarihini ve başlangıç ağırlığının lisans beyanını teyit edin.
+- Kaggle eğitim kaydını, 666 görsellik iç test ile eğitim/doğrulama arşivleri arasındaki olası görsel örtüşmeyi ve başlangıç ağırlığının lisans beyanını teyit edin.
 - Takım düzeneğiyle çekilmiş demoyu inceleyin ve YouTube bağlantısını README’ye ekleyin. Görünür kişisel verileri ve üçüncü taraf kullanım haklarını kontrol edin.
 - Forum profili, gerekiyorsa danışman ve veli onayı bilgilerini doğrulayın. Repo ve video bağlantılarını 20 Aralık 2026 saat 23.59 TSİ’ye kadar başvuru formunda birlikte iletin.
