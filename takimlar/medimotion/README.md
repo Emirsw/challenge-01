@@ -73,7 +73,7 @@ VIDEO_LINKI_BURAYA
 
 ## Bu yarışmadaki katkı
 
-Proje bu yarışma için geliştirilmiştir. Depoda YOLOX veri hazırlama kodu, çukur, kasis ve araç sınıfları için ince ayar ağırlığı, AM67A/TIDL INT8 çıktıları, kartta çalışan kayıtlı video gösterimi ve çevrimdışı COCO değerlendirmesi bulunur. IMU kaydı ve kalibrasyonu fiziksel kartta ölçüldü. Görüntü–darbe eşleştirmesi sentetik IMU senaryosuyla denendi.
+Proje bu yarışma için geliştirilmiştir. Depoda YOLOX veri hazırlama kodu, çukur, kasis ve araç sınıfları için ince ayar ağırlığı, AM67A/TIDL INT8 çıktıları, kartta çalışan kayıtlı video gösterimi ve çevrimdışı COCO değerlendirmesi bulunur. Görüntü–darbe eşleştirmesi sentetik IMU senaryosuyla denendi.
 
 ## Kullanılan yapay zekâ araçları
 
