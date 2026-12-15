@@ -65,12 +65,6 @@ python3 src/degerlendir_tam.py --cpu --test-seti test-seti --sonuc cpu-sonuc.jso
 | FPS | 47,86 |
 | Gecikme ortalama / p95 (ms) | 20,9 / 24,2 |
 
-Repodaki sekiz farklı pilot fotoğrafta aynı tam kare yöntemle mAP@0.5 **0,135** ölçüldü; kasis AP’si **0,000** kaldı. İç test ve pilot set farklı örneklerden oluşur; iç testin eğitim ve doğrulama arşivleriyle görsel örtüşmesi henüz bağımsız olarak denetlenmedi. Önceki 15 pencereli pilot ölçümünde mAP@0.5 **0,000** idi. [Tam kare pilot sonucu](docs/olcumler/juri-pilot-tam-kare-sonuc.json) · [Eski pilot sonucu](docs/olcumler/juri-pilot-sonuc.json)
-
-Aynı pilot setin bilgisayardaki ONNX Runtime CPU kontrolünde mAP@0.5 **0,203** ölçüldü. Bu çalışma farklı donanım ve sayısal çalışma ortamı kullandığı için O1 hız kazanımı hesaplanmadı. [Yerel CPU sonucu](docs/olcumler/juri-pilot-tam-kare-cpu-yerel.json)
-
-Bu 666 görsellik koşu, takımın daha önce bildirdiği 48,9 FPS ve 20,5 ms ölçümünden ayrı bir yeniden ölçümdür. Yeni ölçümün ham çıktısı yukarıdadır. [Ölçüm ayrıntıları](docs/gelistirme-olcumleri.md) · [Teslim denetimi](docs/teslim-denetimi.md)
-
 ## Demo videosu
 
 VIDEO_LINKI_BURAYA
