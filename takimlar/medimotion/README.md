@@ -18,14 +18,14 @@ T3 Gemstone O1 Obsidian, görüntü işlemeyi ve AM67A üzerindeki TIDL çıkar�
 
 Referans ortam T3 Gemstone OS Minimal v2026.1 (Ubuntu 22.04) ve t3-gem-o1-edgeai 11.0. Fiziksel test kartında Ubuntu 24.04 ve Edge AI 11.0 ile çıkarım doğrulandı. Kartta NumPy, OpenCV ve TI ONNX Runtime sistem ortamından gelir. Kurulumdan sonra jüri betiği yerel model ve test dosyalarıyla çevrimdışı çalışır. Yürütücüde varsayılan değerlendirme sınırı 1.800 saniye, kurulum adımı sınırı 3.600 saniyedir.
 
-Kartta takimlar/medimotion dizininden çalıştırın. Video yolunu kendi dosyanızla değiştirin.
+Kartta repo kökünden çalıştırın. Örnek yol videosu `takimlar/medimotion/demo/yol-girdi-pexels.mp4` içindedir. Bu Pexels videosu örnek girdidir; demo kayıt videosu değildir. Arayüz, model kutularını ve zaman eşleşmeli sentetik sarsıntı senaryosunu gösterir. Kartta Edge AI çalışma ortamı ve TIDL için yönetici yetkisi gerekir.
 
 ~~~bash
 python3 -m pip install -r requirements.txt
-sudo bash -c 'source /opt/t3-edgeai-env && python3 -u src/canli_yol.py --host 192.168.7.2 --video /tam/yol/yol-videosu.mp4'
+sudo bash -c 'source /opt/t3-edgeai-env && cd takimlar/medimotion && python3 -u src/canli_yol.py --host 0.0.0.0 --port 8765 --video demo/yol-girdi-pexels.mp4'
 ~~~
 
-USB ağına bağlı bilgisayarda http://192.168.7.2:8765/ adresini açıp **Başlat** düğmesine tıklayın. Ekranda kayıtlı video, TIDL çıkarımının ürettiği nesne sınırlayıcı kutuları ve sentetik IMU göstergesi görünür.
+USB ağına bağlı bilgisayarda [http://192.168.7.2:8765/](http://192.168.7.2:8765/) adresini açıp **Başlat** düğmesine tıklayın. Video üstte, çukur/kasis tespitleri ve sentetik ivme grafiği altta görünür. Darbe anı bir görüntü tespitiyle zaman bakımından eşleşirse füzyon olayı listelenir. Ekrandaki IMU verisi sentetiktir; gerçek kart sensörü ölçümü değildir. Durdurmak için kart terminalinde `Ctrl+C` kullanın.
 
 Resmî ölçüm komutunu repo kökünden çalıştırın.
 
