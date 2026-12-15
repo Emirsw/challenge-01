@@ -10,7 +10,7 @@ Bu ihtiyaca ilişkin saha araştırmaları da yayımlanmıştır. 2025 tarihli b
 
 Ambulansa entegre edilmesi hedeflenen sistem, yol görüntüsünde çukur, kasis ve araçları tespit eder. Araç tespitleri trafik yoğunluğu tahminine girdi sağlar. İvmeölçer ve jiroskop verileri yol kaynaklı sarsıntıları ve sürüş hareketlerini ayırt etmek için kullanılır. Görüntüdeki yol kusuru adayı ile sonradan algılanan darbenin zaman eşleşmesi, olay kaydına ve güzergâhların karşılaştırılmasına temel oluşturur. Çıkarım T3 Gemstone O1 üzerinde çevrimdışı çalışır.
 
-Görüntü modeli fiziksel kartta fotoğraflar ve kayıtlı yol videolarıyla denendi. Dahili IMU’dan gerçek masaüstü verisi alındı ve sensör kalibre edildi. Görüntü–darbe eşleştirmesi sentetik IMU senaryosuyla denendi. Ambulans üzerinde trafik yoğunluğu, dur-kalk hareketleri ve sarsıntının birleşik güzergâh ölçümü saha doğrulaması gerektiriyor.
+Örneğin yenidoğan nakli yapacak bir ambulans ekibi yola çıkmadan önce iki güzergâhı değerlendirebilir. Sistem, yol görüntülerindeki çukur ve kasisleri, araç yoğunluğu tahminini ve yolculuk sırasında IMU’dan gelen sarsıntı olaylarını güzergâh kaydında birleştirir. Ekip, tahmini yolculuk süresini ve kaydedilen sarsıntı düzeyini birlikte inceleyerek uygun rotayı seçebilir.
 
 ## Donanım düzeneği
 
