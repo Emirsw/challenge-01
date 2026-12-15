@@ -75,6 +75,7 @@ HTML = _replace_html_once(HTML, '<div class="muted">Yaklaşık hız: <b id="fps"
 HTML = _replace_html_once(HTML, "$('fps').textContent=s.fps?s.fps.toFixed(1):'—';", '')
 HTML = _replace_html_once(HTML, '<div class="muted">Demo senaryosu göstergesi</div>', '')
 HTML = _replace_html_once(HTML, "$('frame').textContent=s.frame||'—';", "$('frame').textContent=s.frame||'—';$('comfort').textContent=s.comfort;")
+HTML = _replace_html_once(HTML, 'Yol kusuru tespiti · Gemstone O1 · AM67A TIDL', 'Yol kusuru tespiti · T3 Gemstone O1 · AM67A TIDL')
 HTML = _replace_html_once(HTML, '.controls{padding:12px 15px;display:flex;align-items:center;gap:9px}', '.controls{padding:12px 15px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}.controls-panel{margin-top:15px}')
 HTML = _replace_html_once(HTML, 'Video akışını başlatın', 'Video akışı hazırlanıyor')
 HTML = _replace_html_once(HTML, "async function loadVideos(){let vs=await(await fetch('/videolar')).json(),s=$('videoChoice');s.innerHTML=vs.map(v=>'<option value=\"'+encodeURIComponent(v.path)+'\">'+v.name+'</option>').join('')}", "async function loadVideos(){let vs=await(await fetch('/videolar')).json(),s=$('videoChoice');s.innerHTML=vs.map(v=>'<option value=\"'+encodeURIComponent(v.path)+'\">'+v.name+'</option>').join('');if(vs.length)play();else $('placeholder').textContent='Video bulunamadı'}")
