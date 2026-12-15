@@ -88,14 +88,19 @@ class Model:
         if 'TIDLExecutionProvider' not in self.session.get_providers():
             raise RuntimeError('TIDL etkin değil')
         self.name = self.session.get_inputs()[0].name
+        self.last_tidl_ms = 0.0
+        self.subgraphs = 0
 
     def run(self, _, feed):
         y = self.session.run(None, {self.name:feed['images']})[0]
         stats = self.session.get_TI_benchmark_data()
-        ns = sum(stats[k[:-5]+'end']-v for k,v in stats.items()
-                 if k.startswith('ts:subgraph_') and k.endswith('_proc_start'))
+        starts = [key for key in stats
+                  if key.startswith('ts:subgraph_') and key.endswith('_proc_start')]
+        ns = sum(max(0, stats.get(key[:-5] + 'end', 0) - stats[key]) for key in starts)
         if ns <= 0:
             raise RuntimeError('TIDL alt grafik süresi doğrulanamadı')
+        self.last_tidl_ms = ns / 1e6
+        self.subgraphs = len(starts)
         return [np.asarray(y).reshape(-1,6)]
 
 class Handler(BaseHTTPRequestHandler):
@@ -193,14 +198,8 @@ class Handler(BaseHTTPRequestHandler):
                     events.append({'time': f'{elapsed_video:05.1f}s', 'text': event_text, 'badge': badge})
                 status = f'Kare {i+1:02d} | {elapsed_video:.1f} sn | IMU {peak:.2f} g'
                 cpu_pct, memory_pct = system_metrics()
-                try:
-                    stats = model.session.get_TI_benchmark_data()
-                    subgraph_ids = {key[len('ts:subgraph_'):].split('_', 1)[0] for key in stats if key.startswith('ts:subgraph_') and key.endswith('_proc_start')}
-                    tidl_ns = sum(max(0, stats.get(f'ts:subgraph_{sg}_proc_end', 0)-stats.get(f'ts:subgraph_{sg}_proc_start', 0)) for sg in subgraph_ids)
-                    tidl_ms = tidl_ns / 1e6
-                    subgraph_count = len(subgraph_ids)
-                except (AttributeError, KeyError, ValueError):
-                    tidl_ms, subgraph_count = 0.0, 0
+                tidl_ms = model.last_tidl_ms
+                subgraph_count = model.subgraphs
                 with state_lock:
                     state.update(frame=i+1, fps=(i+1)/max(time.monotonic()-start_run, .001), g=float(peak),
                                  detections=detections[-20:], events=events[-20:], status='TIDL çalışıyor',
