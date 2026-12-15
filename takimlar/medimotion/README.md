@@ -65,6 +65,8 @@ python3 src/degerlendir_tam.py --cpu --test-seti test-seti --sonuc cpu-sonuc.jso
 | FPS | 47,86 |
 | Gecikme ortalama / p95 (ms) | 20,9 / 24,2 |
 
+Ölçüm, T3 Gemstone O1 kartında Ubuntu 24.04 ve Edge AI 11.0 ortamında yapıldı. YOLOX-Nano-Lite modeli AM67A/TIDL üzerinde INT8 biçiminde, 416×416 giriş çözünürlüğüyle çalıştırıldı. İç test setindeki 666 görsel tam kare yöntemiyle işlendi ve her görsel için bir TIDL çıkarım çağrısı yapıldı. Skor eşiği 0,05, mAP değerlendirmesindeki IoU eşiği 0,50 olarak kullanıldı.
+
 ## Demo videosu
 
 VIDEO_LINKI_BURAYA
