@@ -11,9 +11,9 @@ Fiziksel Gemstone O1’de 8 fotoğraf ve üç kayıtlı yol videosundan 108 kare
 | [Kasaba yolu](olcumler/yolox-video-kasaba.json) | 36 | 540 | 277,1 | 279,0 | 3,61 |
 | [Otoyol](olcumler/yolox-video-acik-yol.json) | 36 | 540 | 276,8 | 279,7 | 3,61 |
 
-### Resmî betikle pilot değerlendirme
+### Önceki resmî pilot koşusu, 15 Aralık 2026
 
-Fiziksel O1’de yarışmanın değerlendirme betiği başarılı çalıştı ve geçerli bir sonuç dosyası yazdı. Kart Ubuntu 24.04 ve Edge AI 11.0 kullanıyordu. Referans Ubuntu 22.04 ortamında ölçüm bekleniyor. [Ham sonuç](olcumler/juri-pilot-sonuc.json)
+Bu önceki koşuda betik 15 sabit pencere ve 0,30 skor eşiği kullandı. Fiziksel O1’de geçerli bir sonuç dosyası yazdı. Kart Ubuntu 24.04 ve Edge AI 11.0 kullanıyordu. Referans Ubuntu 22.04 ortamında ölçüm bekleniyor. [Ham sonuç](olcumler/juri-pilot-sonuc.json)
 
 | Ölçüm | Pilot sonuç |
 |---|---:|
@@ -38,7 +38,7 @@ Eğitimde kullanılmayan IRD v1.0.0 Dashcam bölümünden, model çıktısına b
 | Çukur AP@0.5 | 0,099 |
 | Ortalama / p95 gecikme | 287,2 / 289,0 ms |
 
-Beş çukur tahmininden biri 0,50 IoU koşulunu karşıladı. IRD’nin bu araç kamerası bölümünde kasis örneği etiketlenmediği için yalnızca çukur AP’si raporlandı. Bu ek ölçüm iki sınıflı pilot jüri sonucunu değiştirmez. [Test kimlikleri, kutular ve skorlar](olcumler/yolox-ird-dashcam.json) · [IRD v1.0.0 · Zainab Jawad Ahmed ve Hussein K. Khafaji](https://doi.org/10.5281/zenodo.21370736) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+Beş çukur tahmininden biri 0,50 IoU koşulunu karşıladı. IRD’nin bu araç kamerası bölümünde kasis örneği etiketlenmediği için yalnızca çukur AP’si raporlandı. Bu ek ölçüm iki sınıflı pilot jüri sonucunu değiştirmez. [Test kimlikleri, kutular ve skorlar](olcumler/yolox-ird-dashcam.json) · [IRD v1.0.0 kaynak ve atıf](https://doi.org/10.5281/zenodo.21370736) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ### Demo videosunda görsel etiket kontrolü
 
@@ -61,3 +61,9 @@ Aynı sekiz pilot fotoğrafta fiziksel Gemstone O1, 0,30 skor eşiği ve mAP@0.5
 | Tam kare ve üç yol penceresi | %11,6 | %0,0 | %5,8 | 12,10 |
 
 Tam kare, bu pilotta çukur sınıfına katkı sağladı. Üç ek pencere daha çok aday üretti, ancak AP ve hız düştü. Kasis için üç yöntemde de 0,50 IoU ile doğru eşleşme elde edilmedi. [Kutu ve süre ölçümleri](olcumler/yolox-pilot-yontem-karsilastirma.json)
+
+### Güncel tam kare ölçümü
+
+15 Aralık 2026’da resmî betik fiziksel O1 üzerinde 0,05 skor eşiğiyle çevrimdışı çalıştı. Sekiz fotoğrafta mAP@0.5 **0,135**, çukur AP **0,271** ve kasis AP **0,000**. Önceki 15 pencereli sonuç **0,000** idi. Yukarıdaki 0,30 eşikli yöntem karşılaştırması ayrı bir tanı koşusudur. 49,2 FPS kaydı da yalnızca ön işleme ve tek model çağrısını zamanlayan ayrı hız profilidir. [Resmî tam kare pilot sonucu](olcumler/juri-pilot-tam-kare-sonuc.json) · [Tek model çağrısı profili](olcumler/yolox-hiz-profili.json)
+
+666 görsellik iç test için takım, tam kare TIDL INT8 ve 0,05 skor eşiğinde mAP@0.5 0,650 (çukur 0,378, kasis 0,921), 48,9 FPS ve 20,5 ms bildirdi. Önceki pencereli iç test için bildirilen mAP@0.5 %0,6. Her iki iç testin ham çıktısı ve tarihi doğrulanamadı.

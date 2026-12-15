@@ -16,7 +16,7 @@ T3 Gemstone O1 Obsidian, görüntü işlemeyi ve AM67A üzerindeki TIDL çıkar�
 
 ## Kurulum ve çalıştırma
 
-Referans ortam T3 Gemstone OS Minimal v2026.1 (Ubuntu 22.04) ve t3-gem-o1-edgeai 11.0. Fiziksel test kartında Ubuntu 24.04 ve Edge AI 11.0 ile çıkarım doğrulandı.
+Referans ortam T3 Gemstone OS Minimal v2026.1 (Ubuntu 22.04) ve t3-gem-o1-edgeai 11.0. Fiziksel test kartında Ubuntu 24.04 ve Edge AI 11.0 ile çıkarım doğrulandı. Kartta NumPy, OpenCV ve TI ONNX Runtime sistem ortamından gelir. Kurulumdan sonra jüri betiği yerel model ve test dosyalarıyla çevrimdışı çalışır. Yürütücüde varsayılan değerlendirme sınırı 1.800 saniye, kurulum adımı sınırı 3.600 saniyedir.
 
 Kartta takimlar/medimotion dizininden çalıştırın. Video yolunu kendi dosyanızla değiştirin.
 
@@ -33,6 +33,13 @@ Resmî ölçüm komutunu repo kökünden çalıştırın.
 sudo python3 olcum/calistir.py --takim medimotion
 ~~~
 
+Masaüstünde yalnız CPU ile biçim kontrolü için takım dizininde bağımlılıkları kurup aşağıdaki komutu çalıştırın. CPU sonucu TIDL INT8 ile farklı olabilir.
+
+~~~bash
+python3 -m pip install -r requirements.txt
+python3 src/degerlendir_tam.py --cpu --test-seti test-seti --sonuc cpu-sonuc.json
+~~~
+
 ## Model
 
 - **Mimari ve görev:** TI YOLOX-Nano-Lite, 416 × 416 piksel, nesne tespiti. Sınıflar sırasıyla çukur, kasis ve araç.
@@ -42,23 +49,35 @@ sudo python3 olcum/calistir.py --takim medimotion
 - **Jüri test verisi:** Farklı kaynaklardan 8 pilot fotoğraf ve elle çizilmiş 8 COCO kutusu. İki negatif kare gölge, çatlak ve rögar kapağı içerir. [Test seti ve kaynakları](test-seti/README.md)
 - **Eğitim:** Kaggle’da Tesla T4 ile 50 epoch, 16 görüntülük batch ve karma hassasiyetle ince ayar yapıldı. En iyi doğrulama ağırlığı ONNX’e aktarıldı. [Veri hazırlama betiği](training/veri_hazirla.py)
 - **Hızlandırıcıya derleme:** TI EdgeAI TIDL Tools 11_00_06_00 ile x86 Linux’ta AM67A için INT8 derleme yapıldı. [TI araçları](https://github.com/TexasInstruments/edgeai-tidl-tools)
-- **TIDL ve CPU görevleri:** Kart günlüğünde 251/251 ONNX düğümü tek TIDL alt grafiğinde çalıştı. Video okuma, pencere hazırlama, pencereler arası kutu birleştirme ve olay eşleştirme CPU’da yürütülür.
-- **Başlangıç modeli:** COCO ön eğitimli TI YOLOX-Nano-Lite. [TI kodu ve lisansı](https://github.com/TexasInstruments/edgeai-yolox) · [Başlangıç ağırlığı](https://software-dl.ti.com/jacinto7/esd/modelzoo/latest/models/vision/detection/coco/edgeai-yolox/yolox_nano_ti_lite_26p1_41p8_checkpoint.pth)
+- **TIDL ve CPU görevleri:** Kart günlüğünde 251/251 ONNX düğümü tek TIDL alt grafiğinde çalıştı. Video okuma, boyutlandırma, kutu koordinatlarının dönüşümü ve olay eşleştirme CPU’da yürütülür. Canlı video gösterimindeki parçalı mod ayrıca pencereler arası kutuları birleştirir.
+- **Başlangıç modeli:** COCO ön eğitimli TI YOLOX-Nano-Lite. YOLOX uygulama kodu Apache-2.0 lisanslıdır. Başlangıç ağırlığının dosyaya özgü lisans beyanı ayrıca doğrulanmalı. [TI kodu ve lisansı](https://github.com/TexasInstruments/edgeai-yolox) · [Başlangıç ağırlığı](https://software-dl.ti.com/jacinto7/esd/modelzoo/latest/models/vision/detection/coco/edgeai-yolox/yolox_nano_ti_lite_26p1_41p8_checkpoint.pth)
 
 ## Sonuçlar
 
-Tam kare TIDL hız ölçümü fiziksel Gemstone O1 üzerinde Ubuntu 24.04 ve Edge AI 11.0 ile gerçekleştirildi. [Ölçüm kaydı](docs/olcumler/yolox-hiz-profili.json)
+Resmî betik 15 Aralık 2026’da fiziksel O1’de Ubuntu 24.04 ve Edge AI 11.0 ile çevrimdışı çalıştı. Pilot set repodaki sekiz fotoğraftır. Her fotoğraf tam kare olarak TIDL INT8 ile işlendi. Betik, modelin döndürdüğü kutulara 0,05 skor eşiği uyguladı. Değerlendirme IoU eşiği 0,50 idi. [Kartın ürettiği sonuc.json](docs/olcumler/juri-pilot-tam-kare-sonuc.json)
 
 | Ölçüm | Değer |
 |---|---:|
-| FPS | **49,2** |
-| Gecikme ortalama (ms) | 20,3 |
+| mAP@0.5 (çukur, kasis) | **0,135** |
+| Çukur AP@0.5 / kasis AP@0.5 | 0,271 / 0,000 |
+| FPS | 39,74 |
+| Gecikme ortalama / p95 (ms) | 25,2 / 34,6 |
+
+Kasis AP’si pilot sette sıfır kaldı. Önceki 15 pencereli pilot ölçümünde mAP@0.5 **0,000** idi. Sonuçlar aynı küçük pilot set üzerindeki iki farklı yönteme aittir. [Eski pilot sonucu](docs/olcumler/juri-pilot-sonuc.json)
+
+Aynı pilot setin bilgisayardaki ONNX Runtime CPU kontrolünde mAP@0.5 **0,203** ölçüldü. Bu çalışma farklı donanım ve sayısal çalışma ortamı kullandığı için O1 hız kazanımı hesaplanmadı. [Yerel CPU sonucu](docs/olcumler/juri-pilot-tam-kare-cpu-yerel.json)
+
+Ayrı 666 görsellik iç test için takımın bildirdiği tam kare TIDL INT8 sonuçları mAP@0.5 **0,650**, çukur AP **0,378**, kasis AP **0,921**, **48,9 FPS** ve ortalama **20,5 ms**. Skor eşiği 0,05. Bu koşunun ham çıktısı ve tarihi repoda doğrulanamadı. [Ölçüm ayrıntıları](docs/gelistirme-olcumleri.md) · [Teslim denetimi](docs/teslim-denetimi.md)
 
 ## Demo videosu
 
+VIDEO_LINKI_BURAYA
+
+30–90 saniyelik, kesintisiz ve kurgusuz canlı çekimde fiziksel Gemstone O1, düzenek ve modelin gerçek ortamda gerçek zamanlı çalışması görünmelidir. Kullanılan örneğin eğitim veya test verisinden model lehine avantaj sağlamadığı gösterilmelidir. Kayıtlı giriş ve sentetik IMU kullanılıyorsa ekranda açıkça belirtilmelidir. YouTube bağlantısı liste dışı veya herkese açık olmalı ve başvuru formuna eklenmelidir. [Resmî demo koşulları](https://docs.t3gemstone.org/tr/competitions/t3-gemstone-challenge/edge-ai/evaluation)
+
 ## Bu yarışmadaki katkı
 
-Proje bu yarışma için geliştirilmiştir.
+Proje bu yarışma için geliştirilmiştir. Depoda YOLOX veri hazırlama kodu, çukur, kasis ve araç sınıfları için ince ayar ağırlığı, AM67A/TIDL INT8 çıktıları, kartta çalışan kayıtlı video gösterimi ve çevrimdışı COCO değerlendirmesi bulunur. IMU kaydı ve kalibrasyonu fiziksel kartta ölçüldü. Görüntü–darbe eşleştirmesi sentetik IMU senaryosuyla denendi.
 
 ## Kullanılan yapay zekâ araçları
 
@@ -67,7 +86,6 @@ Codex, IMU kaydı ve kalibrasyonu, veri hazırlama, modelin karta taşınması, 
 ## Takım ve lisans
 
 - **Takım:** MediMotion
-- **GitHub:** Emirsw
-- **Takım kaptanı:** Mustafa Emir Çebi
+- **Takım kaptanı:** Emirsw
 - **Proje lisansı:** [MIT](LICENSE).
-- **Üçüncü taraflar:** [TI edgeai-yolox · Apache-2.0](https://github.com/TexasInstruments/edgeai-yolox) · [ONNX Runtime · MIT](https://github.com/microsoft/onnxruntime/blob/main/LICENSE) · [OpenCV lisansı](https://opencv.org/license/) · [NumPy lisansı](https://numpy.org/doc/stable/license.html) · [pycocotools lisansı](https://github.com/ppwwyyxx/cocoapi/blob/master/license.txt). RDD2022 ve Speed Bump v3, CC BY 4.0 koşullarıyla kullanıldı. COCO etiketleri ve görüntüleri için Model bölümündeki kullanım koşullarına bakın.
+- **Üçüncü taraflar:** [TI edgeai-yolox · Apache-2.0](https://github.com/TexasInstruments/edgeai-yolox) · [ONNX Runtime · MIT](https://github.com/microsoft/onnxruntime/blob/main/LICENSE) · [OpenCV lisansı](https://opencv.org/license/) · [NumPy lisansı](https://numpy.org/doc/stable/license.html) · [pycocotools lisansı](https://github.com/ppwwyyxx/cocoapi/blob/master/license.txt). RDD2022 ve Speed Bump v3, CC BY 4.0 koşullarıyla kullanıldı. COCO veri kümesi etiketleri CC BY 4.0 kapsamındadır. Görüntüler kaynaklarındaki ayrı lisans koşullarına tabidir. [COCO kullanım koşulları](https://cocodataset.org/#termsofuse) · [Pilot görsellerin lisansları ve atıfları](test-seti/README.md)
