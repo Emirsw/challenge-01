@@ -69,8 +69,6 @@ python3 src/degerlendir_tam.py --cpu --test-seti test-seti --sonuc cpu-sonuc.jso
 
 [MediMotion tanıtım videosu](https://youtu.be/3Cb6dlD65SA)
 
-30–90 saniyelik, kesintisiz ve kurgusuz canlı çekimde fiziksel Gemstone O1, düzenek ve modelin gerçek ortamda gerçek zamanlı çalışması görünmelidir. Kullanılan örneğin eğitim veya test verisinden model lehine avantaj sağlamadığı gösterilmelidir. Kayıtlı giriş ve sentetik IMU kullanılıyorsa ekranda açıkça belirtilmelidir. YouTube bağlantısı liste dışı veya herkese açık olmalı ve başvuru formuna eklenmelidir. [Resmî demo koşulları](https://docs.t3gemstone.org/tr/competitions/t3-gemstone-challenge/edge-ai/evaluation)
-
 ## Bu yarışmadaki katkı
 
 Proje bu yarışma için geliştirilmiştir. Depoda YOLOX veri hazırlama kodu, çukur, kasis ve araç sınıfları için ince ayar ağırlığı, AM67A/TIDL INT8 çıktıları, kartta çalışan kayıtlı video gösterimi ve çevrimdışı COCO değerlendirmesi bulunur. Görüntü–darbe eşleştirmesi sentetik IMU senaryosuyla denendi.
