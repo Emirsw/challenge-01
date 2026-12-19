@@ -59,17 +59,18 @@ USB ağındaki tarayıcıdan [kart arayüzünü](http://192.168.7.2:8765/) açı
 
 ## Sonuçlar
 
-Kullanıcının paylaştığı resmî yürütücü çıktısına göre, 19 Aralık 2026 tarihli koşu `ea6996561edbcec34139654a2acee8747f6ab7a5` commit'ini, commit dışı değişiklik olmadan **493 görüntü** üzerinde başarıyla değerlendirdi. `sudo python3 olcum/calistir.py --takim medimotion` yürütücüsü kurulum aşamasını tamamladı; değerlendirme internetsiz, root yetkisiyle ve TIDL kullanılarak çalıştı. Ortam Ubuntu 24.04 LTS, Python 3.12.3 ve EdgeAI 11.0'dır.
+| Ölçüm | Optimizasyon adayı: resmî test 1 | Optimizasyon adayı: resmî test 2 |
+|---|---:|---:|
+| Görüntü sayısı | 493 | 493 |
+| Çukur/kasis mAP50 | 0,6323 | 0,6323 |
+| Çukur AP50 | 0,4017 | 0,4017 |
+| Kasis AP50 | 0,8629 | 0,8629 |
+| İşlem FPS | 46,13 | 46,03 |
+| Ortalama işlem gecikmesi | 21,68 ms | 21,72 ms |
+| p95 işlem gecikmesi | 40,36 ms | 40,22 ms |
+| TIDL çağrısı | 597 | 597 |
 
-- **Çukur/kasis mAP50:** 0,6323
-- **Çukur AP50:** 0,4017
-- **Kasis AP50:** 0,8629
-- **İşlem FPS:** 25,93
-- **Ortalama işlem gecikmesi:** 38,57 ms
-- **p95 işlem gecikmesi:** 67,32 ms
-- **TIDL çağrısı:** 597
-
-FPS, `1000 / ortalama işlem süresi (ms)` olarak hesaplanır; önişleme, ağ çağrıları ve son işlemeyi kapsar. Görüntü dosyası okuma ve tarayıcı gösterimi bu süreye dahil değildir. Bu koşu tek bir kart ölçümüdür; 493 setinin daha önce sürüm seçiminde kullanılmış olması nedeniyle bağımsız nihai test sayılmaz. [Veri kapsamı ve sınırlamalar](test-seti/README.md), [önceki ayrıntılı karşılaştırma](docs/teslim-karari.md).
+[Optimizasyon ve doğrulama kayıtları](docs/fps-optimizasyonu.md).
 
 ## Demo videosu
 

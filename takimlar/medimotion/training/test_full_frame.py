@@ -6,6 +6,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 from tam_kare import infer_full_frame
 from canli_yol import Model
+from yolox_algilayici import nchw_float32
 
 
 class FakeModel:
@@ -20,6 +21,28 @@ class FakeModel:
 
 
 class FullFrameTest(unittest.TestCase):
+    def test_pack_preserves_strided_pixels_and_independent_buffers(self):
+        image = np.arange(13 * 17 * 3, dtype=np.uint8).reshape(13, 17, 3)
+        view = image[::-1, ::-1, ::-1]
+        packed = nchw_float32(view)
+        self.assertEqual(packed.dtype, np.float32)
+        self.assertTrue(packed.flags.c_contiguous)
+        np.testing.assert_array_equal(packed, view.transpose(2, 0, 1)[None])
+        second = nchw_float32(view)
+        packed.fill(-1)
+        np.testing.assert_array_equal(second, view.transpose(2, 0, 1)[None])
+        np.testing.assert_array_equal(image.ravel(), np.arange(13 * 17 * 3, dtype=np.uint8))
+
+    def test_float32_threshold_and_fractional_class_semantics(self):
+        rows = [[10, 10, 20, 20, .7, 0],  # float32(.7) is below Python float .7
+                [30, 30, 40, 40, .71, 2.9],
+                [50, 50, 60, 60, .72, -.2],
+                [1, 1, 5, 5, float('inf'), 1]]
+        found = infer_full_frame(FakeModel([rows]), np.zeros((416, 416, 3), np.uint8),
+                                 score_threshold=.7)
+        self.assertEqual([row[5] for row in found], [0, 2])
+        self.assertEqual([row[:4] for row in found], [[50., 50., 60., 60.], [30., 30., 40., 40.]])
+
     def test_live_tidl_time_includes_all_views(self):
         class Session:
             def run(self, *args):

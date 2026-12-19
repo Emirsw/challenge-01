@@ -2,7 +2,7 @@
 import cv2
 import numpy as np
 
-from yolox_algilayici import on_isleme
+from yolox_algilayici import on_isleme, nchw_float32
 
 
 def infer_full_frame(model, image, input_name='images', mode='dual', score_threshold=.05):
@@ -20,18 +20,21 @@ def infer_full_frame(model, image, input_name='images', mode='dual', score_thres
             sx = sy = 416 / max(h, w)
         else:
             resized = cv2.resize(image, (416, 416), interpolation=cv2.INTER_LINEAR)
-            tensor = np.ascontiguousarray(resized.transpose(2, 0, 1)[None], dtype=np.float32)
+            tensor = nchw_float32(resized)
             sx, sy = 416 / w, 416 / h
         rows = np.asarray(model.run(None, {input_name: tensor})[0]).reshape(-1, 6)
-        for a, b, x, y, score, label in rows:
-            if not np.isfinite([a, b, x, y, score, label]).all():
-                continue
-            if int(label) not in (0, 1, 2) or score < score_threshold:
-                continue
-            a, x = np.clip([a / sx, x / sx], 0, w)
-            b, y = np.clip([b / sy, y / sy], 0, h)
-            if x > a and y > b:
-                found.append([float(a), float(b), float(x), float(y), float(score), int(label)])
+        # Filter padded detections in one NumPy operation, preserving row order.
+        valid = np.isfinite(rows).all(axis=1)
+        rows = rows[valid]
+        labels = np.trunc(rows[:, 5])
+        rows = rows[np.isin(labels, (0, 1, 2)) & (rows[:, 4].astype(np.float64) >= score_threshold)]
+        # The original scalar float32 / Python-float operations use float64
+        # under the supported NumPy 1.26 runtime. Keep their exact coordinates.
+        coords = rows[:, :4].astype(np.float64) / np.array([sx, sy, sx, sy])
+        coords = np.clip(coords, 0, [w, h, w, h])
+        valid = (coords[:, 2] > coords[:, 0]) & (coords[:, 3] > coords[:, 1])
+        for box, row in zip(coords[valid], rows[valid]):
+            found.append([*box.tolist(), float(row[4]), int(row[5])])
     keep = []
     for label in (0, 1, 2):
         rows = [r for r in found if r[5] == label]

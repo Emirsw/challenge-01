@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import math
+from concurrent.futures import ThreadPoolExecutor
 import time
 from pathlib import Path
 from typing import Any
@@ -89,6 +90,21 @@ def gorsel_oku(gorsel_yolu: str | Path) -> tuple[np.ndarray, str]:
     raise RuntimeError("Görüntü okumak için OpenCV (cv2) veya Pillow (PIL) gerekli.")
 
 
+# Each task copies a separate output plane; no model calls run in this pool.
+_PACK_POOL = ThreadPoolExecutor(max_workers=3, thread_name_prefix="medimotion-pack")
+
+
+def nchw_float32(image: np.ndarray) -> np.ndarray:
+    """Pack unchanged pixel values into independent NCHW float32 planes."""
+    h, w = image.shape[:2]
+    tensor = np.empty((1, 3, h, w), dtype=np.float32)
+    jobs = [_PACK_POOL.submit(np.copyto, tensor[0, channel], image[:, :, channel],
+                              casting="unsafe") for channel in range(3)]
+    for job in jobs:
+        job.result()
+    return tensor
+
+
 def on_isleme(
     gorsel: np.ndarray | str | Path,
     giris_boyutu: int = 416,
@@ -136,7 +152,7 @@ def on_isleme(
     nchw = np.transpose(tuval, (2, 0, 1))[None, ...]
 
     if "float" in giris_tipi:
-        tensor = np.ascontiguousarray(nchw, dtype=np.float32)
+        tensor = nchw_float32(tuval)
     else:
         tensor = np.ascontiguousarray(nchw, dtype=np.uint8)
 
