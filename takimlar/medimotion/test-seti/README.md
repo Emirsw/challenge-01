@@ -1,6 +1,6 @@
 # Teslim değerlendirme seti: 493 görüntü
 
-Bu klasör resmî `olcum/calistir.py --takim medimotion` yürütücüsünün kullandığı test verisidir. Önceki sekiz görüntülük pilot, görselleri, etiketleri ve atıfları değiştirilmeden [test-setleri/pilot8](../test-setleri/pilot8/README.md) altında korunur; varsayılan koşuya eklenmez.
+Bu klasör resmî `olcum/calistir.py --takim medimotion` yürütücüsünün kullandığı test verisidir.
 
 | Kaynak / etiket | Pozitif görüntü | Kutu |
 |---|---:|---:|

@@ -13,6 +13,7 @@ import numpy as np
 import onnxruntime as ort
 from parcali_test import detect
 from tam_kare import infer_full_frame
+from tespit_isiharitasi import paint_detection_heat
 
 ROOT = Path(__file__).resolve().parent
 MODEL = ROOT.parent / 'model' / 'yolox'
@@ -80,6 +81,7 @@ HTML = _replace_html_once(HTML, '<footer class="foot">', '<section class="card c
 HTML = _replace_html_once(HTML, '<div class="muted">Yaklaşık hız: <b id="fps">—</b> FPS</div>', '<div class="muted">İşlem FPS: <b id="processingFps">—</b></div><div class="muted">Kaynak: <b id="sourceFps">—</b> FPS</div>')
 HTML = _replace_html_once(HTML, "$('fps').textContent=s.fps?s.fps.toFixed(1):'—';", "$('processingFps').textContent=s.running&&s.processing_fps?s.processing_fps.toFixed(1):'—';$('sourceFps').textContent=s.source_fps?s.source_fps.toFixed(1):'—';")
 HTML = _replace_html_once(HTML, '<div class="muted">Demo senaryosu göstergesi</div>', '')
+HTML = _replace_html_once(HTML, '<footer class="foot">', '<footer class="foot">Renkli kaplama tespit kutusu ve skoruna göre çizilir. ')
 HTML = _replace_html_once(HTML, "$('frame').textContent=s.frame||'—';", "$('frame').textContent=s.frame||'—';$('comfort').textContent=s.comfort;")
 HTML = _replace_html_once(HTML, 'Yol kusuru tespiti · Gemstone O1 · AM67A TIDL', 'Yol kusuru tespiti · T3 Gemstone O1 · AM67A TIDL')
 HTML = _replace_html_once(HTML, '.controls{padding:12px 15px;display:flex;align-items:center;gap:9px}', '.controls{padding:12px 15px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}.controls-panel{margin-top:15px}')
@@ -201,6 +203,7 @@ class Handler(BaseHTTPRequestHandler):
                     label = f'{("cukur","kasis")[c]} {score:.2f}'
                     labels.append(label)
                     detections.append({'time': f'{elapsed_video:05.1f}s', 'text': f'{label.split()[0].title()} tespit edildi', 'badge': f'%{score*100:.0f}'})
+                    paint_detection_heat(im, (x, y, x2, y2), score)
                     cv2.rectangle(im,(int(x),int(y)),(int(x2),int(y2)),(0,215,255),3)
                     cv2.putText(im,label,(int(x),max(24,int(y)-5)),0,.75,(0,215,255),2)
                 if shock and elapsed_video - last_shock > .8:

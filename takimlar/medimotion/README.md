@@ -26,8 +26,6 @@ Repo kökünden resmî testi çalıştırın:
 sudo python3 olcum/calistir.py --takim medimotion
 ~~~
 
-Betik bağımlılıkları hazırlar ve [493 görüntülük test setini](test-seti/README.md) internetsiz değerlendirir. [Sekiz görüntülük pilot](test-setleri/pilot8/README.md) ayrıca korunur.
-
 Kayıtlı yol videosuyla demoyu başlatın:
 
 ~~~bash
@@ -79,5 +77,5 @@ Codex, önceki veri hazırlama, IMU/kalibrasyon geliştirmesi, model aktarımı 
 - **Takım:** MediMotion; **takım kaptanı:** Emirsw. Üye/forum üyeliği, varsa lise danışmanı ve onay koşulları ekip tarafından teyit edilmelidir; bu incelemede doğrulanmadı.
 - **Proje lisansı:** [MIT](LICENSE). Veri ve hazır model hakları bu lisansla otomatik değişmez.
 - **Kod/kütüphaneler:** [TI edgeai-yolox Apache-2.0](https://github.com/TexasInstruments/edgeai-yolox), [ONNX Runtime MIT](https://github.com/microsoft/onnxruntime/blob/main/LICENSE), [OpenCV](https://opencv.org/license/), [NumPy](https://numpy.org/doc/stable/license.html), [pycocotools](https://github.com/ppwwyyxx/cocoapi/blob/master/license.txt).
-- **Veri:** RDD2022 ve Speed Bump v3 CC BY 4.0; [COCO etiketleri/görüntü koşulları](https://cocodataset.org/#termsofuse), [493 setinin kaynak ve lisans denetimi](test-seti/README.md), [pilot atıfları ve ayrı lisansları](test-setleri/pilot8/README.md). COCO görsellerinde NC/ND koşulları bulunur; dosya bazlı atıf ve yeniden dağıtım denetimi tamamlanmadan yayın yapılmamalıdır.
+- **Veri:** RDD2022 ve Speed Bump v3 CC BY 4.0; [COCO etiketleri/görüntü koşulları](https://cocodataset.org/#termsofuse), [493 setinin kaynak ve lisans denetimi](test-seti/README.md). COCO görsellerinde NC/ND koşulları bulunur; dosya bazlı atıf ve yeniden dağıtım denetimi tamamlanmadan yayın yapılmamalıdır.
 - İlk TI checkpoint dosyasına özgü yeniden dağıtım lisansı, tüm görsel hakları ve demo kişisel veri kontrolleri bu incelemede kesinleştirilmedi; [teslim denetimindeki](docs/teslim-denetimi.md) açık maddeler yayımdan önce tamamlanmalıdır.
