@@ -91,19 +91,17 @@
 <body>
 <main class="shell">
   <header class="masthead">
-    <div class="identity"><div class="mark" aria-hidden="true">M</div><div><h1>MEDIMOTION</h1><div class="subtitle">YOL YÜZEYİ İZLEME SİSTEMİ</div></div></div>
+    <div class="identity"><div class="mark" aria-hidden="true">M</div><div><h1>MEDIMOTION</h1></div></div>
     <div class="device"><strong>T3 GEMSTONE O1</strong><span>AM67A &nbsp;/&nbsp; TIDL INT8</span></div>
   </header>
   <div class="statusbar">
     <span id="status" class="status" data-state="ready" role="status">BAĞLANTI KURULUYOR</span>
-    <span>KAYITLI VİDEO</span><span>SENTETİK IMU</span>
     <span id="connection" class="right">YEREL KART BAĞLANTISI</span>
   </div>
   <section class="workspace" aria-label="İzleme alanı">
     <article class="panel">
       <div class="panel-head"><h2><span class="section-no">01</span>GÖRÜNTÜ İZLEME</h2><span class="annotation">ÇUKUR / KASİS</span></div>
       <div class="video-stage"><img id="video" alt="Kartta işlenen yol görüntüsü ve tespit kaplamaları" hidden><div id="placeholder" class="placeholder">Video akışı hazırlanıyor<span>GİRDİ / KAYITLI YOL VİDEOSU</span></div></div>
-      <div class="video-footer"><span id="sourceName" class="source-name">Kaynak bekleniyor</span><span class="annotation">KART ÜZERİNDE ÇIKARIM</span></div>
     </article>
     <aside class="side" aria-label="İşlem ve sensör verileri">
       <article class="panel">
@@ -121,13 +119,13 @@
         <div class="sensor-main"><span class="metric-label">İVME NORMU</span><strong><span id="g">1,00</span><small> g</small></strong></div>
         <div class="wave-wrap"><canvas id="wave" class="wave" aria-label="Sentetik IMU ivme normu geçmişi"></canvas></div>
         <div class="sensor-caption"><span>ÖNCEKİ ÖRNEKLER</span><span>SON ÖRNEK</span></div>
-        <div class="decision"><div class="metric-label">SON SENARYO EŞLEŞMESİ</div><div id="decision" class="decision-text">Bekleniyor</div><div class="scenario"><span>SENARYO PUANI / DEMO</span><b><span id="comfort">100</span> / 100</b></div></div>
+        <div class="decision"><div id="decision" class="decision-text">Bekleniyor</div><div class="scenario"><span>Güzergah Konfor Puanı</span><b><span id="comfort">100</span> / 100</b></div></div>
       </article>
     </aside>
   </section>
   <section class="logs" aria-label="Tespit ve olay kayıtları">
     <article class="panel"><div class="panel-head"><h2><span class="section-no">04</span>GÖRÜNTÜ TESPİTLERİ</h2><span class="annotation">SON 8 KAYIT</span></div><div class="table-scroll"><table><thead><tr><th>ZAMAN</th><th>TESPİT</th><th>SKOR</th></tr></thead><tbody id="detections"><tr class="empty"><td colspan="3">Henüz tespit yok.</td></tr></tbody></table></div></article>
-    <article class="panel"><div class="panel-head"><h2><span class="section-no">05</span>OLAY EŞLEŞMELERİ</h2><span class="annotation amber">SENTETİK SENARYO</span></div><div class="table-scroll"><table><thead><tr><th>ZAMAN</th><th>OLAY</th><th>KAYNAK</th></tr></thead><tbody id="events"><tr class="empty"><td colspan="3">Henüz olay yok.</td></tr></tbody></table></div></article>
+    <article class="panel"><div class="panel-head"><h2><span class="section-no">05</span>OLAY EŞLEŞMELERİ</h2></div><div class="table-scroll"><table><thead><tr><th>ZAMAN</th><th>OLAY</th><th>KAYNAK</th></tr></thead><tbody id="events"><tr class="empty"><td colspan="3">Henüz olay yok.</td></tr></tbody></table></div></article>
   </section>
   <section class="panel settings" aria-label="Kaynak ve çalışma ayarları">
     <div class="panel-head"><h2><span class="section-no">06</span>KAYNAK VE ÇALIŞTIRMA</h2><span class="annotation">YEREL VİDEO</span></div>
@@ -186,7 +184,6 @@ async function play(){
   changingStream=true;$('startButton').disabled=true;
   try{
     stopImage();$('placeholder').textContent='Akış hazırlanıyor';await waitUntilIdle();
-    const selected=$('videoChoice').selectedOptions[0];$('sourceName').textContent=selected?selected.textContent:'—';
     $('video').src='/akis?video='+$('videoChoice').value+'&mode='+$('mode').value+'&t='+Date.now();$('video').hidden=false;$('placeholder').hidden=true;
     $('controlNote').textContent='Kaynak işleniyor. Mod veya video değişikliğinden sonra akışı yeniden başlatın.';
   }catch(error){$('placeholder').textContent='Akış başlatılamadı';$('controlNote').textContent=error.message;}
@@ -195,7 +192,7 @@ async function play(){
 async function stopPlayback(){stopImage();$('placeholder').textContent='Akış durduruldu';$('controlNote').textContent='Akış durduruldu. Yeniden başlatmak için AKIŞI BAŞLAT düğmesini kullanın.';await poll();}
 async function loadVideos(){
   try{const response=await fetch('/videolar',{cache:'no-store'});if(!response.ok)throw Error('Kaynak listesi alınamadı');const videos=await response.json();
-    $('videoChoice').replaceChildren();for(const video of videos){const option=document.createElement('option');option.value=encodeURIComponent(video.path);option.textContent=video.name;$('videoChoice').append(option);}
+    $('videoChoice').replaceChildren();for(const [index,video] of videos.entries()){const option=document.createElement('option');option.value=encodeURIComponent(video.path);option.textContent=index===0?'Yol videosu':'Alternatif video '+index;$('videoChoice').append(option);}
     if(videos.length)await play();else{$('placeholder').textContent='Video bulunamadı';$('controlNote').textContent='Kaynak klasöründe video bulunamadı.';}
   }catch(error){$('placeholder').textContent='Kaynak listesi alınamadı';$('controlNote').textContent=error.message;}
 }

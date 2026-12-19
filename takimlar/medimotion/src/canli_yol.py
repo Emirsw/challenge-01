@@ -93,9 +93,10 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         route = urlsplit(self.path).path
         if route == '/':
-            data = HTML.encode()
+            data = (ROOT / 'web' / 'index.html').read_bytes()
             self.send_response(200)
             self.send_header('Content-Type','text/html; charset=utf-8')
+            self.send_header('Cache-Control', 'no-store')
             self.send_header('Content-Length',str(len(data)))
             self.end_headers()
             self.wfile.write(data)
