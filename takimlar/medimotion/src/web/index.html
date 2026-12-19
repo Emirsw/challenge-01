@@ -61,8 +61,11 @@
     .sensor-caption{display:flex;justify-content:space-between;padding:3px 15px 9px;color:var(--dim);font-size:9px;letter-spacing:.5px}
     .decision{border-top:1px solid var(--line);padding:10px 15px}
     .decision-text{font-size:12px;margin-top:5px;min-height:18px}
-    .scenario{margin-top:7px;display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--muted)}
-    .scenario b{font:12px var(--mono);color:var(--text)}
+    .scenario{margin-top:13px;padding:14px;background:var(--raised);border-left:2px solid var(--accent)}
+    .scenario>span{display:block;font-size:13px;font-weight:600;color:var(--text)}
+    .scenario-value{display:flex;align-items:baseline;gap:9px;margin-top:9px}
+    .scenario b{font:400 44px/1.1 var(--mono);color:var(--accent);font-variant-numeric:tabular-nums}
+    .scenario-value>span{font:14px var(--mono);color:var(--muted)}
     .logs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
     .table-scroll{height:188px;overflow:auto;scrollbar-color:var(--line) var(--panel);scrollbar-width:thin}
     table{width:100%;border-collapse:collapse;table-layout:fixed}
@@ -119,7 +122,7 @@
         <div class="sensor-main"><span class="metric-label">İVME NORMU</span><strong><span id="g">1,00</span><small> g</small></strong></div>
         <div class="wave-wrap"><canvas id="wave" class="wave" aria-label="Sentetik IMU ivme normu geçmişi"></canvas></div>
         <div class="sensor-caption"><span>ÖNCEKİ ÖRNEKLER</span><span>SON ÖRNEK</span></div>
-        <div class="decision"><div id="decision" class="decision-text">Bekleniyor</div><div class="scenario"><span>Güzergah Konfor Puanı</span><b><span id="comfort">100</span> / 100</b></div></div>
+        <div class="decision"><div id="decision" class="decision-text">Bekleniyor</div><div class="scenario"><span>Güzergah Konfor Puanı</span><div class="scenario-value"><b id="comfort">100</b><span>/ 100</span></div></div></div>
       </article>
     </aside>
   </section>
