@@ -1,3 +1,7 @@
+> Arşiv kaydıdır. Güncel seçim, kaynak örtüşmesi bulguları ve ölçüm kapsamı için [teslim kararına](teslim-karari.md) bakın. 666 seti bağımsız saha doğruluğu sayılmaz.
+
+> Aşağıdaki ağırlık/görünüm geliştirme aşamasından sonra, teslim edilecek sürümün kararı 493/666 iç sonuçlarından da yararlanmıştır. Bu sonuçlar seçim sonrası bağımsız nihai kanıt değildir.
+
 # MediMotion kasis iyileştirmesi — kart sonucu
 
 19 Aralık 2026. Test edilen kod/model commit'i: `93f61a70f308eea340e74e1401eaac2c2df7b4b3`. Dal: `codex/medimotion-speed-bump-fix`.
@@ -32,7 +36,11 @@ Jüri pilotundaki mAP artışı 30.56 yüzde puandır. İki görünüm, görünt
 
 Toplam iç test mAP'si hemen hemen aynı kaldı. Kasis AP50 yaklaşık 2,16 yüzde puan geriledi; çukur AP50 yükseldi. Bütün veri dağılımlarında veya her sınıfta iyileşme iddia edilmiyor. Bu ölçüm aynı takım değerlendirme koduyla yapılan ek gerileme kontrolüdür; sekiz görüntülük resmî pilot koşusundan ayrıdır. [Önce](olcumler/kasis-v2-ic-test-once.json), [sonra](olcumler/kasis-v2-ic-test-sonra.json).
 
-666 görüntü 663 benzersiz dosya içeriği içeriyor. Yeni eğitimde bunlarla aynı içeriğe sahip görüntü yok; yeniden oluşturulan test içerikleri karttaki içeriklerle eşleşiyor. Model ve görünüm seçimi bu iç testin sonuçlarına göre değiştirilmedi.
+666 görüntü 663 benzersiz dosya içeriği içeriyor; yeniden oluşturulan test içerikleri karttaki içeriklerle eşleşiyor. Yeni 12 turluk ince ayarın eğitim bölümünde bunlarla aynı dosya içeriği yoktur. Ancak daha sonra yeniden kurulan ilk eğitim ayrımında 31 birebir test kopyası bulundu; iki sürüm de o başlangıç checkpoint'inin bilgisini taşır.
+
+Bu arşivdeki ilk ölçüm aşamasında model ve iki görünüm kodu `93f61a7` ile 19 Aralık 2026 13.05.59 TSİ'de sabitlenmişti. Resmî pilot koşusu 13.07.59–13.08.11 TSİ'de bu temiz commit'i ölçtü; `2a5343c` 13.11.53 TSİ'de sonuç belgelerini ekledi ve bu iki commit arasında model/çıkarım dosyaları değişmedi. Bu dar aşamada artefaktların değişmemesi, iç verilerin sonraki bütün seçimlerden bağımsız olduğu anlamına gelmez.
+
+**Daha sonraki nihai teslim sürümü seçimi 493/666 iç sonuçlarını kullandı.** ABBA karşılaştırması 13.23.36–13.26.53 TSİ'de yapıldı; 493 tanı alt kümesi ve teslim kararı bu karşılaştırmanın ardından değerlendirildi. Dolayısıyla bu sonuçlar nihai seçim açısından bağımsız kanıt değildir; seçim sonrası bağımsız nihai/kör test yapılmadı. [Güncel seçim bağlamı](teslim-karari.md).
 
 ## Yapılan değişiklikler
 
@@ -49,6 +57,6 @@ Geliştirme karşılaştırmasında aynı FP32 ONNX/güven/NMS koşulları kulla
 
 Yeni sürüm: `/home/gemstone/medimotion-juri-codex.0oYJXGi1/candidate-v2-offline`.
 
-Başlangıç test kopyası ve kullanıcının `/home/gemstone/challenge-01` dizini korundu. Yeni sürüm ayrı klasörde test edildi. Sonuç belgesi eklendikten sonraki yerel commitler yalnız belge/ölçüm dosyalarını güncelleyebilir; test edilen model ve çıkarım commit'i yukarıdadır.
+Başlangıç test kopyası ve kullanıcının `/home/gemstone/challenge-01` dizini korundu. Yeni sürüm ayrı klasörde test edildi. Bu arşivdeki sonuçlar yukarıdaki model/çıkarım commit'ine aittir; sonraki sürümlerle ilişkisi model ve kod özetleri üzerinden ayrıca belirtilmelidir.
 
 PC'deki `checkout` bu dalı içerir. Ham veri arşivleri repoya eklenmedi. Eğitim/derleme betikleri `training/iyilestirme/` altında kullanılan yerel yollarla kaydedildi. Kaynaklar ve lisanslar ana README'de bulunur.

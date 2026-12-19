@@ -30,3 +30,7 @@ python -m unittest discover -s takimlar/medimotion/training -p 'test_*.py'
 ```
 
 Jüri değerlendirmesinde görüntü/etiket dosyaları, IoU=0,50, sınıf ortalaması ve 0,05 sonuç filtresi korunur. Model ve çıkarım yöntemi değişebilir; bu değişiklikler sonuçla birlikte kaydedilmelidir.
+
+## Teslim karşılaştırması
+
+`teslim_karsilastirma.py`, mevcut kart paketleriyle çalışan karşılaştırma betiğidir; kurulum yapmaz. `iyilestirme/` betikleri önceki yerel eğitim/derleme oturumunu kaydeder ve /tmp dizinleri gibi yerel yollar içerir; jüri çıkarımı bunları çalıştırmaz. Başka ortamda yeniden eğitim için yollar ve veri erişimi uyarlanmalıdır. İlk checkpointten aktarılan öğrenme nedeniyle 666 iç test bağımsızlığı iddia edilmez.

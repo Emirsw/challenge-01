@@ -1,98 +1,93 @@
 # MediMotion
 
-Uç yapay zekâ ve sensör füzyonuyla ambulans güzergâhlarının trafik ve sarsıntı açısından analizi.
+T3 Gemstone O1 üzerinde yol kusuru tespiti ve açıkça etiketlenmiş sentetik IMU eşleştirme prototipi.
 
 ## Problem ve kullanım senaryosu
 
-Acil sağlık hizmetlerinde hastanın sağlık kuruluşuna zamanında ve uygun koşullarda ulaştırılması önemlidir. Çukurlar, kasisler, yoğun trafik ve tekrarlayan dur-kalk hareketleri hem yolculuk süresini hem hasta taşıma konforunu etkileyebilir. MediMotion, güzergâh değerlendirmesine yol yüzeyinin durumunu ve araç içindeki sarsıntıyı da katmayı amaçlar.
+Hedef, ambulans güzergâhlarını yol yüzeyi ve sarsıntı açısından incelemeye yardımcı olmaktır. Bu teslimde ölçülen görev yol görüntülerinden **çukur ve kasis kutularını tespit etmektir**. Araç tespit başlığı da ek karşılaştırmada ölçüldü. Gerçek ambulans sürüşü, hasta konforu, rota optimizasyonu, trafik yoğunluğu doğruluğu ve gerçek sürüşte sensör füzyonu başarımı ölçülmedi.
 
-Bu ihtiyaca ilişkin saha araştırmaları da yayımlanmıştır. 2025 tarihli bir gözlemsel çalışmada yenidoğan ambulanslarının 1.487 yolculuğunda gürültü ve titreşim izlenmiş; titreşim maruziyeti yolculukların %68’inde sağlıklı yetişkinler için rahatsız edici düzeyde sınıflandırılmıştır. Aynı hastaneler arasındaki 111 yolculuğun karşılaştırması da güzergâhlar arasında titreşim maruziyetinin değişebildiğini göstermiştir. [Çalışma: Using a novel smartphone app to track noise and vibration exposure during neonatal ambulance transport](https://pubmed.ncbi.nlm.nih.gov/39762002/)
+**Teslim seçimi: yeni kasis sürümü.** Kaynak örtüşmesi azaltılmış tanı alt kümesinde iki yol sınıfının AP50'si yükseldi; pilot kazancı tekrarlandı. Toplam 666 testindeki kasis gerilemesi ve işlem hızı kaybı korunarak raporlandı. [Karar, karşılaştırma ve sınırlamalar](docs/teslim-karari.md).
 
-Ambulansa entegre edilmesi hedeflenen sistem, yol görüntüsünde çukur, kasis ve araçları tespit eder. Araç tespitleri trafik yoğunluğu tahminine girdi sağlar. İvmeölçer ve jiroskop verileri yol kaynaklı sarsıntıları ve sürüş hareketlerini ayırt etmek için kullanılır. Görüntüdeki yol kusuru adayı ile sonradan algılanan darbenin zaman eşleşmesi, olay kaydına ve güzergâhların karşılaştırılmasına temel oluşturur. Çıkarım T3 Gemstone O1 üzerinde çevrimdışı çalışır.
-
-Örneğin yenidoğan nakli yapacak bir ambulans ekibi yola çıkmadan önce iki güzergâhı değerlendirebilir. Sistem, yol görüntülerindeki çukur ve kasisleri, araç yoğunluğu tahminini ve yolculuk sırasında IMU’dan gelen sarsıntı olaylarını güzergâh kaydında birleştirir. Ekip, tahmini yolculuk süresini ve kaydedilen sarsıntı düzeyini birlikte inceleyerek uygun rotayı seçebilir.
+**493 ve 666 iç verileri bu teslim sürümünün seçiminde kullanıldı.** Bu sonuçlar seçim sonrası bağımsız nihai doğrulama değildir. Sekiz görüntülük pilot da daha önce incelendi; yeni kör test olarak sunulmuyor. Seçimden sonra bağımsız bir saha/nihai test yapılmadı.
 
 ## Donanım düzeneği
 
-T3 Gemstone O1 Obsidian, görüntü işlemeyi ve AM67A üzerindeki TIDL çıkarımını yürütür. Kartın dahili ICM-20948 ivmeölçer ve jiroskobu /dev/spidev0.3 üzerinden okunur. Mevcut demoda giriş karttaki kayıtlı yol videosudur. Araç üstü kamera hedef saha düzeneğinin parçasıdır. Bilgisayar USB ağı üzerinden kartın ürettiği akışı gösterir.
+T3 Gemstone O1 Obsidian / TI AM67A, YOLOX ağı için TIDL INT8 kullanır. Bu teslimdeki demo girdisi karttaki kayıtlı yol videosudur; bilgisayar kartın çıktısını görüntüler. Arayüzdeki IMU eğrisi ve bu eğriyle kurulan eşleşmeler **sentetik senaryoya** aittir. Daha önceki gerçek ICM-20948 kayıtları ayrı geliştirme belgelerindedir; bunlar güncel demodaki eğrinin canlı sensör kaydı olduğu anlamına gelmez.
 
 ## Kurulum ve çalıştırma
 
-Referans ortam T3 Gemstone OS Minimal v2026.1 (Ubuntu 22.04) ve t3-gem-o1-edgeai 11.0. Fiziksel test kartında Ubuntu 24.04 ve Edge AI 11.0 ile çıkarım doğrulandı. Kartta NumPy, OpenCV ve TI ONNX Runtime sistem ortamından gelir. Kurulumdan sonra jüri betiği yerel model ve test dosyalarıyla çevrimdışı çalışır. Yürütücüde varsayılan değerlendirme sınırı 1.800 saniye, kurulum adımı sınırı 3.600 saniyedir.
+Jürinin referansı Ubuntu 22.04 Minimal v2026.1 + `t3-gem-o1-edgeai 11.0`'dır. Bu teslim adayı **Ubuntu 24.04 / Python 3.12 / EdgeAI 11.0** kartında ölçüldü; Ubuntu 22.04'te temiz kurulum henüz doğrulanmadı. Bu inceleme sırasında paket, sürücü veya işletim sistemi kurulmadı.
 
-Kartta repo kökünden çalıştırın. Örnek yol videosu `takimlar/medimotion/demo/yol-girdi-pexels.mp4` içindedir. Bu Pexels videosu örnek girdidir; demo kayıt videosu değildir. Arayüz, model kutularını ve zaman eşleşmeli sentetik sarsıntı senaryosunu gösterir. Kartta Edge AI çalışma ortamı ve TIDL için yönetici yetkisi gerekir.
-
-~~~bash
-python3 -m pip install -r requirements.txt
-sudo bash -c 'source /opt/t3-edgeai-env && cd takimlar/medimotion && python3 -u src/canli_yol.py --host 0.0.0.0 --port 8765 --video demo/yol-girdi-pexels.mp4'
-~~~
-
-USB ağına bağlı bilgisayarda [http://192.168.7.2:8765/](http://192.168.7.2:8765/) adresini açıp **Başlat** düğmesine tıklayın. Video üstte, çukur/kasis tespitleri ve sentetik ivme grafiği altta görünür. Darbe anı bir görüntü tespitiyle zaman bakımından eşleşirse füzyon olayı listelenir. Ekrandaki IMU verisi sentetiktir; gerçek kart sensörü ölçümü değildir. Durdurmak için kart terminalinde `Ctrl+C` kullanın.
-
-Resmî ölçüm komutunu repo kökünden çalıştırın.
+Tam yarışma reposunun kökünde, hazır referans ortam için resmî komut:
 
 ~~~bash
 sudo python3 olcum/calistir.py --takim medimotion
 ~~~
 
-Masaüstünde yalnız CPU ile biçim kontrolü için takım dizininde bağımlılıkları kurup aşağıdaki komutu çalıştırın. CPU sonucu TIDL INT8 ile farklı olabilir.
+Bu resmî yürütücü takım bağımlılıklarını kendi ortamına hazırlar ve değerlendirmeyi varsayılan olarak internetsiz çalıştırır. Model/TIDL dosyaları yereldir; çalışma anında indirme gerekmez. `requirements.txt` kartın TI ONNX Runtime paketini genel CPU paketiyle değiştirmez.
+
+Mevcut bağımlılıkları hazır kartta kurulum yapmadan aynı takım değerlendirmesini çalıştırmak için, repo kökünden:
 
 ~~~bash
-python3 -m pip install -r requirements.txt
-python3 src/degerlendir_tam.py --cpu --test-seti test-seti --sonuc cpu-sonuc.json
+sudo bash -c 'source /opt/t3-edgeai-env && unshare --net -- python3 takimlar/medimotion/src/degerlendir_tam.py --test-seti takimlar/medimotion/test-seti --sonuc /tmp/medimotion-sonuc.json'
 ~~~
+
+Bu ikinci komut yalnız takımın değerlendirme kodunu ağ yalıtımıyla çalıştırır; resmî yürütücünün kurulum, sanal ortam ve commit kaydı adımlarını çalıştırmaz. ABBA karşılaştırması da mevcut paketlerle ayrı test betiğinde yapıldı.
+
+Canlı arayüzü mevcut kart ortamında açmak için, repo kökünden:
+
+~~~bash
+sudo bash -c 'source /opt/t3-edgeai-env && cd takimlar/medimotion && python3 -u src/canli_yol.py --host 0.0.0.0 --port 8765 --video demo/yol-girdi-pexels.mp4'
+~~~
+
+USB ağındaki tarayıcıdan [kart arayüzünü](http://192.168.7.2:8765/) açın ve tam kare modunu seçin. Varsayılan parçalı mod farklı bir çıkarım yoludur; bu belgedeki tam kare FPS'si parçalı moda veya tarayıcı akışına ait değildir. Ekrandaki **SENTETİK IMU** etiketi demo veri kaynağını belirtir. Terminalde `Ctrl+C` ile durdurulur.
 
 ## Model
 
-- **Mimari ve görev:** TI YOLOX-Nano-Lite, 416 × 416 piksel, nesne tespiti. Sınıflar sırasıyla çukur, kasis ve araç.
-- **Model biçimi ve dosyaları:** ONNX, en iyi PyTorch eğitim ağırlığı, TIDL yapılandırması ve AM67A INT8 çıktıları. Dosya özeti listesi aynı dizinde. [Model dosyaları](model/yolox/)
-- **Başarım metriği:** Çukur ve kasis için mAP@0.5. Hem sınıfı hem kutunun etiketle örtüşmesini ölçer. Araç sınıfı trafik analizi için tasarlanmıştır. Hız ve gecikme ayrıca raporlanır.
-- **Eğitim verisi:** RDD2022 D40 çukur etiketleri (Pascal VOC XML), Roboflow Speed Bump v3 kasis etiketleri (YOLOv8) ve COCO 2017 val2017 otomobil, motosiklet, otobüs ve kamyon etiketleri (COCO JSON). Birleşik COCO verisi 4.984 eğitim, 996 doğrulama ve 666 iç test görselinden oluştu. [RDD2022](https://doi.org/10.6084/m9.figshare.21431547.v1) · [Speed Bump v3](https://universe.roboflow.com/road-safety/speed-bump-tonyt/dataset/3) · [COCO 2017](https://cocodataset.org/#download) · [COCO kullanım koşulları](https://cocodataset.org/#termsofuse)
-- **Jüri test verisi:** Farklı kaynaklardan 8 pilot fotoğraf ve elle çizilmiş 8 COCO kutusu. İki negatif kare gölge, çatlak ve rögar kapağı içerir. [Test seti ve kaynakları](test-seti/README.md)
-- **Eğitim:** İlk model Kaggle’da Tesla T4 ile 50 epoch ve batch 16 ile eğitildi. Kasis iyileştirmesinde bu checkpoint, RTX 4060 üzerinde batch 64 ile 12 tur daha ince ayarlandı; geliştirme COCO AP değerine göre en iyi yeni checkpoint seçildi. Bölümler arasında kaynak adı/içerik çakışmaları muhafazakâr biçimde elendi; 4.991 eğitim, 884 geliştirme görüntüsü kullanıldı. İç testteki 666 görüntü yeni eğitimde kullanılmadı. [Deney ve eğitim akışı](training/README.md)
-- **Hızlandırıcıya derleme:** TI EdgeAI TIDL Tools 11_00_06_00 ile x86 Linux’ta AM67A için INT8 derleme yapıldı. [TI araçları](https://github.com/TexasInstruments/edgeai-tidl-tools)
-- **TIDL ve CPU görevleri:** Ağın 251 ONNX düğümü tek TIDL alt grafiğine derlenir. Video okuma, boyutlandırma, kutu koordinatlarının dönüşümü ve olay eşleştirme CPU’da yürütülür. Tam kare çıkarımı, geniş görüntülerde letterbox ve kareye ölçeklenmiş görünümleri birleştirir; kare görüntülerde bir çağrı kullanır. Canlı gösterimdeki parçalı mod da çözünürlüğe göre ölçeklenir ve sınıf bazında kutuları birleştirir. Bildirilen kare süresi bütün görünümleri kapsar.
-- **Başlangıç modeli:** COCO ön eğitimli TI YOLOX-Nano-Lite. YOLOX uygulama kodu Apache-2.0 lisanslıdır. Başlangıç ağırlığının dosyaya özgü lisans beyanı ayrıca doğrulanmalı. [TI kodu ve lisansı](https://github.com/TexasInstruments/edgeai-yolox) · [Başlangıç ağırlığı](https://software-dl.ti.com/jacinto7/esd/modelzoo/latest/models/vision/detection/coco/edgeai-yolox/yolox_nano_ti_lite_26p1_41p8_checkpoint.pth)
+- **Mimari/görev:** TI YOLOX-Nano-Lite, 416×416 BGR float32, ham 0–255 giriş; 0 çukur, 1 kasis, 2 araç.
+- **Seçilen dosyalar:** [ONNX, checkpoint ve AM67A TIDL çıktıları](model/yolox/). ONNX/artifacts aynı paket olarak kullanılmalı; [SHA256 listesi](model/yolox/SHA256SUMS) korunmalı.
+- **Çıkarım:** Geniş karelerde letterbox ve kareye ölçeklenmiş görünümler özgün koordinatlarda sınıf bazlı NMS ile birleştirilir. Kare görüntülerde bir çağrı vardır. Ağ TIDL'de; yeniden boyutlandırma, koordinat dönüşümü, NMS ve olay mantığı CPU'dadır. Her çağrıda gerçek TI alt grafik süreleri doğrulanır.
+- **Eğitim:** İlk model 50 epoch, yeni ince ayar 12 epoch; yeni denemeler içinden geliştirme COCO AP'siyle 4. epoch seçildi. Seçilen modelin tüm sınıfları kapsayan geliştirme COCO AP'sinin başlangıçtan daha yüksek olduğu iddia edilmiyor. [Eğitim kaydı](model/yolox/training-record.json), [betikler ve ortam](training/README.md).
+- **Veri:** RDD2022 D40, Speed Bump v3 ve COCO val2017 araç etiketleri. İlk notebook 4.984/996/666 görüntü oluşturuyordu. Yeniden ince ayar 4.991 eğitim ve 884 geliştirme görüntüsü kullandı. **İlk eğitim/test ayrımında kopya ve kaynak varyantı örtüşmesi bulundu**; 666 sonucu bağımsız saha doğruluğu değildir. [Veri köken denetimi](docs/teslim-kanitlari/veri-koken-denetimi.json).
+- **Metrik:** Ana metrik çukur ve kasis COCO AP50 değerlerinin eşit ortalamasıdır. Sınıf ve IoU≥0,50 kutu eşleşmesini ölçer. Değerlendirme skor tabanı 0,05; demo gösterim eşiği 0,30'dur. Araç AP50 ek tanıdır; ana jüri metriğine eklenmedi.
+- **Derleme:** TI EdgeAI TIDL Tools 11_00_06_00, AM67A INT8; yalnız yeni eğitimden 40 görüntünün 62 görünümü ve 10 kalibrasyon turu. [Kalibrasyon kaydı](model/yolox/calibration-manifest.json). 251 ağ düğümü tek TIDL alt grafiğine derlendi.
+- **Başlangıç/kaynaklar:** [TI YOLOX kodu](https://github.com/TexasInstruments/edgeai-yolox), [ilk ağırlık](https://software-dl.ti.com/jacinto7/esd/modelzoo/latest/models/vision/detection/coco/edgeai-yolox/yolox_nano_ti_lite_26p1_41p8_checkpoint.pth), [RDD2022](https://doi.org/10.6084/m9.figshare.21431547.v1), [Speed Bump v3](https://universe.roboflow.com/road-safety/speed-bump-tonyt/dataset/3), [COCO](https://cocodataset.org/#download).
 
-## Güncel kart ölçümü
+## Sonuçlar
 
-| Sabit 8 görüntülük jüri pilotu | Önce | Sonra |
+**Sabit sekiz görüntülük pilot:** eski resmî yürütücü koşusunda yeni sürüm mAP50 **0,4409**, çukur AP50 **0,4059**, kasis AP50 **0,4760**, **15,15 FPS**, ortalama **66,01 ms**, p95 **75,22 ms** verdi. Ham sonuç [burada](docs/olcumler/kasis-v2-juri-sonra.json). Bu önceki koşu ile aşağıdaki ortak karşılaştırma düzeneğinin FPS değerleri farklı protokollerdir.
+
+19 Aralık 2026'da aynı fiziksel kart, mevcut paketler, internetsiz çalışma, üç ısınma karesi ve **ana–kasis–kasis–ana** sırasıyla yapılan iki tekrar:
+
+| Veri / ana metrik | Ana sürüm | Seçilen kasis sürümü |
 |---|---:|---:|
-| mAP@0,5 | 0,1353 | 0,4409 |
-| Çukur AP50 | 0,2706 | 0,4059 |
-| Kasis AP50 | 0,0000 | 0,4760 |
-| FPS | 39,17 | 15,15 |
-| Ortalama gecikme (ms) | 25,53 | 66,01 |
-| p95 gecikme (ms) | 36,97 | 75,22 |
+| 666 iç test, yol mAP50 | 0,6496 | 0,6502 |
+| 493 örtüşmesi azaltılmış tanı alt kümesi, yol mAP50 | 0,6139 | 0,6323 |
+| 8 görüntülük pilot, yol mAP50 | 0,1353 | 0,4409 |
+| 666 iç test, işlem FPS ortalaması | 51,30 | 27,51 |
+| Pilot, işlem FPS ortalaması | 47,17 | 15,81 |
+| Etiketsiz örnek video, işlem FPS ortalaması | 41,41 | 14,86 |
 
-19 Aralık 2026'da aynı resmî jüri betiği, sabit pilot ve mAP tanımıyla ölçüldü. Yeni model geniş karelerde iki TIDL çıkarımı kullanır; hız maliyeti tabloya dahildir. Ek 666 görüntülük iç testte mAP 0,6496 → 0,6502; kasis AP50 0,9209 → 0,8993 geriledi. Sekiz görüntülük pilot, genel saha başarısının kanıtı değildir. [Tam karşılaştırma ve sınırlamalar](docs/kasis-iyilestirme-sonucu.md).
+666 setinde kasis AP50 **0,9209 → 0,8993 geriledi**; toplam mAP neredeyse aynı kaldı. 493 alt kümede kasis **0,8491 → 0,8629**, çukur **0,3787 → 0,4017** oldu. 493 alt küme sonradan yalnız kaynak/kopya ölçütüyle çıkarılmış bir tanıdır; yeni bağımsız saha testi veya istatistiksel üstünlük kanıtı değildir. Pilot da yalnız üç kasis kutusu içerir.
 
-## Önceki sürümün arşivlenmiş iç test sonucu
-
-| Ölçüm | Değer |
-|---|---:|
-| mAP@0.5 (çukur, kasis) | **0,650** |
-| Çukur AP@0.5 / kasis AP@0.5 | 0,378 / 0,921 |
-| FPS | 47,86 |
-| Gecikme ortalama / p95 (ms) | 20,9 / 24,2 |
-
-Ölçüm 15 Aralık 2026’da T3 Gemstone O1 kartında Ubuntu 24.04 ve Edge AI 11.0 ortamında yapıldı. YOLOX-Nano-Lite modeli AM67A/TIDL üzerinde INT8 biçiminde, 416×416 giriş çözünürlüğüyle çalıştırıldı. İç test setindeki 666 görsel tam kare yöntemiyle işlendi ve her görsel için bir TIDL çıkarım çağrısı yapıldı. Skor eşiği 0,05, mAP değerlendirmesindeki IoU eşiği 0,50 olarak kullanıldı. [Kartın ürettiği 666 görsellik sonuç dosyası](docs/olcumler/ic-test-666-tam-kare-sonuc.json)
+İşlem FPS'si önişleme + bütün ağ çağrıları + son işlemeyi kapsar; dosya/video okuma, tarayıcı yayını ve IMU işlemesi hariçtir. Mevcut örnek klip **1280×720, 38 kare, 3 FPS**'tir. Akış kaynak hızına göre zamanlandığından **tam kare modunda da bu kaynağın gösterimi en fazla 3 FPS'tir**; işlem FPS'si gösterim akıcılığı değildir. Yüksek FPS kaynakta uçtan uca akış hızı ölçülmedi. Videoda kutu etiketleri olmadığından doğruluk verilmedi; 30 FPS canlı kamera, kamera–olay uçtan uca gecikmesi veya bağımsız füzyon başarımı iddia edilmiyor. [Sınıf tablosu, tekrar aralıkları ve yöntem](docs/teslim-karari.md).
 
 ## Demo videosu
 
-[MediMotion tanıtım videosu](https://youtu.be/3Cb6dlD65SA)
+[Mevcut MediMotion tanıtım videosu](https://youtu.be/3Cb6dlD65SA). Bu incelemede videonun tamamı, 30–90 saniye koşulu ve seçilen sürümle eşleşmesi doğrulanmadı; güncel teslim kanıtı olarak otomatik onaylanmıyor. `demo/yol-girdi-pexels.mp4` yalnız örnek girdidir. Seçilen sürümle kesintisiz demo kaydı ve kontrol sırası [teslim planında](docs/yayin-plani.md) verilmiştir.
 
 ## Bu yarışmadaki katkı
 
-Proje bu yarışma için geliştirilmiştir. Depoda YOLOX veri hazırlama kodu, çukur, kasis ve araç sınıfları için ince ayar ağırlığı, AM67A/TIDL INT8 çıktıları, kartta çalışan kayıtlı video gösterimi ve çevrimdışı COCO değerlendirmesi bulunur. Görüntü–darbe eşleştirmesi sentetik IMU senaryosuyla denendi.
+Proje bu yarışma için geliştirilmiştir. Teslimde üç sınıflı YOLOX ince ayarı, AM67A/TIDL INT8 dosyaları, en-boy oranına duyarlı ortak çıkarım, çözünürlüğe uyarlanan pencere yolu, kaynak etiketi görünür sentetik IMU demosu ve tekrarlanabilir ölçüm kayıtları bulunur. Bu incelemede yeni model eğitilmedi veya derlenmedi; mevcut iki sürüm karşılaştırıldı, belgeler ve teslim kopyası hazırlandı.
 
 ## Kullanılan yapay zekâ araçları
 
-Codex, IMU kaydı ve kalibrasyonu, veri hazırlama, modelin karta taşınması, kart testleri ve dokümantasyonda kullanıldı. Claude, görüntü parçaları üzerinde yapılan ilk çukur ve kasis testinde kullanıldı.
+Codex, önceki veri hazırlama, IMU/kalibrasyon geliştirmesi, model aktarımı ve testlerde; bu teslim incelemesinde karşılaştırma, veri köken denetimi ve dokümantasyonda kullanıldı. Claude, ilk görüntü parçaları denemesinde kullanıldı. AI çıktıları doğrulanmış ölçümlerin yerine geçirilmedi.
 
 ## Takım ve lisans
 
-- **Takım:** MediMotion
-- **Takım kaptanı:** Emirsw
-- **Proje lisansı:** [MIT](LICENSE).
-- **Üçüncü taraflar:** [TI edgeai-yolox · Apache-2.0](https://github.com/TexasInstruments/edgeai-yolox) · [ONNX Runtime · MIT](https://github.com/microsoft/onnxruntime/blob/main/LICENSE) · [OpenCV lisansı](https://opencv.org/license/) · [NumPy lisansı](https://numpy.org/doc/stable/license.html) · [pycocotools lisansı](https://github.com/ppwwyyxx/cocoapi/blob/master/license.txt). RDD2022 ve Speed Bump v3, CC BY 4.0 koşullarıyla kullanıldı. COCO veri kümesi etiketleri CC BY 4.0 kapsamındadır. Görüntüler kaynaklarındaki ayrı lisans koşullarına tabidir. [COCO kullanım koşulları](https://cocodataset.org/#termsofuse) · [Pilot görsellerin lisansları ve atıfları](test-seti/README.md)
+- **Takım:** MediMotion; **takım kaptanı:** Emirsw. Üye/forum üyeliği, varsa lise danışmanı ve onay koşulları ekip tarafından teyit edilmelidir; bu incelemede doğrulanmadı.
+- **Proje lisansı:** [MIT](LICENSE). Veri ve hazır model hakları bu lisansla otomatik değişmez.
+- **Kod/kütüphaneler:** [TI edgeai-yolox Apache-2.0](https://github.com/TexasInstruments/edgeai-yolox), [ONNX Runtime MIT](https://github.com/microsoft/onnxruntime/blob/main/LICENSE), [OpenCV](https://opencv.org/license/), [NumPy](https://numpy.org/doc/stable/license.html), [pycocotools](https://github.com/ppwwyyxx/cocoapi/blob/master/license.txt).
+- **Veri:** RDD2022 ve Speed Bump v3 CC BY 4.0; [COCO etiketleri/görüntü koşulları](https://cocodataset.org/#termsofuse), [pilot atıfları ve ayrı lisansları](test-seti/README.md).
+- İlk TI checkpoint dosyasına özgü yeniden dağıtım lisansı, tüm görsel hakları ve demo kişisel veri kontrolleri bu incelemede kesinleştirilmedi; [teslim denetimindeki](docs/teslim-denetimi.md) açık maddeler yayımdan önce tamamlanmalıdır.

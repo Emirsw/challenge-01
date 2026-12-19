@@ -1,35 +1,27 @@
-# Teslim denetimi
+# Teslim denetimi ve açık maddeler
 
-| Gereklilik | Durum | Kanıt veya kalan iş |
+Bu belge tam uygunluk sertifikası değildir. Kanıtı olanlar ve tamamlanmamış maddeler ayrıdır.
+
+| Madde | Durum | Kanıt / kalan iş |
 |---|---|---|
-| Referans reponun çatalı ve takım klasörü | Doğrulandı | Emirsw çatalı ve takimlar/medimotion. Şablon başlıkları aynı sırada. |
-| Çalıştırma kodu, model ve bağımlılıklar | Doğrulandı | Yerel model ve TIDL dosyaları, sabitlenmiş requirements.txt, çalıştırılabilir degerlendir.sh. |
-| O1 üzerinde çıkarım ve sensör kullanımı | Doğrulandı | Fiziksel kartta TIDL çıkarımı ve dahili IMU kaydı var. Sarsıntı eşleştirmesi sentetik senaryoyla denendi. |
-| Çevrimdışı ve süre sınırı içinde değerlendirme | Doğrulandı | Ubuntu 24.04 ve Edge AI 11.0 üzerinde varsayılan ağ yalıtımıyla başarılı. 15 Aralık 2026 tarihli tam kare değerlendirme yürütücünün süre sınırı içinde tamamlandı. Referans Ubuntu 22.04 kartında ayrıca doğrulama gerekiyor. |
-| Başarım metriği ve sonuç biçimi | Doğrulandı | Çukur ve kasis için mAP@0.5 gerekçesi README’de. Kart ve yerel CPU sonuçları ayrı dosyalarda tutuluyor. |
-| Test verisi | Mevcut | Sekiz fotoğraf ve COCO kutuları. Önerilen YOLO düzeni yerine değerlendiricinin okuduğu COCO biçimi belgelendi. Eğitim arşivlerinin tamamına karşı yakın kopya taraması bekliyor. |
-| Türkçe dokümantasyon, yapay zekâ beyanı, takım kimliği | Doğrulandı | Şablon başlıkları, kullanılan araçlar ve GitHub kullanıcı adı README’de. Takım ve danışman koşulları başvuru sırasında teyit edilmeli. |
-| Proje lisansı ve üçüncü taraf atıfları | Kısmen doğrulandı | Referans MIT metni ve kaynak bağlantıları mevcut. Ayrıntılar aşağıda. |
-| Canlı demo ve form | Bekliyor | YouTube yer tutucusu, takım düzeneğiyle canlı çekim ve başvuru formu. |
+| Seçilen model ve sürüm | Hazır aday | Yeni kasis modeli; model/çıkarım 93f61a7, SHA256 dosyaları korundu. |
+| Önceki çalışmaların korunması | Aşamalı kayıt | Önceki karşılaştırmada 91 kaynak dosyası ve HEAD korundu. Yayın öncesi aşama bu hazırlığı yalnız takım klasörüne uygular; önceki commitler ve ilgisiz değişiklikler korunur. |
+| O1 üzerinde gerçek TIDL | Ölçüldü | Her çağrıda TI zamanları doğrulandı; sessiz CPU geri dönüşü kabul edilmedi. |
+| Eş koşullu karşılaştırma | Ölçüldü | Ana–kasis–kasis–ana, aynı veri özetleri, kurulu aynı paketler, ağ yalıtımı. |
+| Ana metrik ve sınıf AP50 | Ölçüldü | Çukur/kasis mAP50; araç AP50 ek tanı. |
+| Paket kurulumu / Git yayını | Kısıtlı hazırlık | Yalnız yerel commit hazırlanır; apt/pip, push, force, PR veya yayın yapılmaz. |
+| README şablonu ve kod kontrolleri | Geçti | Eksik Sonuçlar başlığı teslim kopyasında geri getirildi; resmî statik denetim ve sekiz mevcut kod testi geçti. |
+| Ubuntu 22.04 Minimal + EdgeAI 11.0 | Doğrulanmadı | Fiziksel kart Ubuntu 24.04; referans ortamda temiz test gerekir. |
+| 666 testin bağımsızlığı | Sağlanmıyor | Yeniden kurulan ilk eğitimle 31 birebir dosya, kaynak varyantı örtüşmeleri; mutlak saha doğruluğu diye sunulmaz. |
+| 493 alt küme | Tanı | Kaynak örtüşmesi azaltılmış; bağımsız saha testi değildir. |
+| Seçimde kullanılan iç veriler | Nihai kanıt değil | 493/666 ve önceden incelenmiş pilot sürüm kararına girdi verdi; seçim sonrası bağımsız son test yapılmadı. |
+| Gerçek sensör / sentetik ayrımı | Etiketlendi | Canlı arayüzde SENTETİK IMU görünür; sentetik senaryo sonuçları gerçek sürüş sonucu sayılmaz. |
+| Demo videosu | Elle teyit gerekiyor | URL var; yeni sürüm, kesintisizlik, 30–90 saniye ve görüntü/IMU kaynak ayrımı doğrulanmalı. |
+| Demo akıcılığı | Kaynakla sınırlı | Kaynak 3 FPS; akış kaynak hızına göre zamanlandığı için tam kare gösterim de en fazla 3 FPS. Yüksek FPS kaynakta uçtan uca hız ölçülmedi. |
+| Fork, upstream PR, form | Yayımlanmaya hazır plan | Şartname v1.3 s.3 PR ister; bu oturumda yayın yapılmadı. |
+| Takım/forum/danışman/onay | Teyit edilmedi | Ekip kendi katılım koşullarını tamamlamalı. |
+| Model ve veri hakları | Teyit gerekiyor | İlk TI ağırlık dosyasına özgü yeniden dağıtım ve görsel/video hakları kesinleştirilmedi. |
 
-[Görev tanımı](https://docs.t3gemstone.org/tr/competitions/t3-gemstone-challenge/edge-ai/task) · [Değerlendirme ve teslim](https://docs.t3gemstone.org/tr/competitions/t3-gemstone-challenge/edge-ai/evaluation) · [Test seti biçimleri](https://docs.t3gemstone.org/tr/competitions/t3-gemstone-challenge/edge-ai/test-set-formats) · [Katılım koşulları](https://docs.t3gemstone.org/tr/competitions/t3-gemstone-challenge/edge-ai/participation) · [Etik ve kişisel veriler](https://docs.t3gemstone.org/tr/competitions/t3-gemstone-challenge/edge-ai/ethics)
+Kaynaklar: [resmî şartname v1.3](https://mth.tc/T3GS-EdgeAI), [değerlendirme](https://docs.t3gemstone.org/tr/competitions/t3-gemstone-challenge/edge-ai/evaluation), [görev](https://docs.t3gemstone.org/tr/competitions/t3-gemstone-challenge/edge-ai/task). Şartname, repo özetine göre önceliklidir. v1.3'ün upstream PR maddesi web/repo özetinde görünmeyebilir.
 
-## Lisans ve veri atıfları
-
-TI edgeai-yolox kodu Apache-2.0. İndirilen başlangıç ağırlığının dosyaya özgü yeniden dağıtım beyanı doğrulanamadı. RDD2022 ve Roboflow Speed Bump v3 kaynakları CC BY 4.0. COCO etiketleri ve görüntüleri için ayrı kaynak koşulları README’de belirtildi. Pilot görsellerin CC BY-SA ve Pexels koşulları proje MIT lisansından ayrı tutuluyor. Kaynak sayfaları atıf bilgilerini içerir. CC BY-SA atfı ve türev koşulları ile Pexels kaynaklı karelerin açık repoda kullanımı yayımdan önce kaynak koşullarına göre tekrar teyit edilmeli. Pilot görseller ve model dosyaları değiştirilmedi. [Model ve eğitim kaynakları](../README.md#model) · [Pilot set kaynakları](../test-seti/README.md)
-
-Önceki yayımlanmış commit’te takım kaptanının tam adı bulunuyor. Güncel README yalnız GitHub kullanıcı adını kullanıyor. Herkese açık Git geçmişinin kişisel veri açısından nasıl ele alınacağı ekip tarafından ayrıca kararlaştırılmalı.
-
-## Depo hijyeni
-
-- En büyük dosyalar PyTorch ağırlığı (18,2 MB), ONNX (10,2 MB) ve TIDL ağ ikilisi (4,0 MB). Bunların her biri bir teslim veya yeniden üretim işlevine sahip. Statik denetim büyük dosya uyarısı vermedi.
-- Ham IMU CSV ve eski ölçüm JSON’ları geliştirme kanıtı. İleride teslimin okunabilirliği için ikincil sonuçlar tek bir dizinde tutulabilir.
-- canli_izle.py ve yolox_test.py önceki Model Zoo tabanlı araçlardır. parcali_test.py ve degerlendir.py parçalı pilotu yeniden üretmeye yarar. Sentetik model, ilgili betikler ve indir.txt.ornek de mevcut teslim çıkarımının dışındadır. Kullanım yerleri ayrıştırılmadan silinmemeli.
-- 666 görsellik iç test 15 Aralık 2026’da fiziksel kartta yeniden ölçüldü; ham sonuç ve kullanılan model ile etiket dosyasının özetleri kaydedildi. Önceki pencereli %0,6 değerinin ham çıktısı ve tarihi hâlâ doğrulanamadı. Jüri pilotunun ham çıktısı ayrı tutuluyor.
-
-## Elle yapılacaklar
-
-- Ubuntu 22.04 referans O1 ortamında temiz klonla çevrimdışı resmî komutu yeniden çalıştırın. Çıktı, sürümler ve günlükler saklanmalı.
-- Kaggle eğitim kaydını, 666 görsellik iç test ile eğitim/doğrulama arşivleri arasındaki olası görsel örtüşmeyi ve başlangıç ağırlığının lisans beyanını teyit edin.
-- Takım düzeneğiyle çekilmiş demoyu inceleyin ve YouTube bağlantısını README’ye ekleyin. Görünür kişisel verileri ve üçüncü taraf kullanım haklarını kontrol edin.
-- Forum profili, gerekiyorsa danışman ve veli onayı bilgilerini doğrulayın. Repo ve video bağlantılarını 20 Aralık 2026 saat 23.59 TSİ’ye kadar başvuru formunda birlikte iletin.
+Resmî forum [IMU açıklaması](https://community.t3gemstone.org/t/uzaktan-o1-demosunda-canli-imu-verisi-ve-kopyaya-eklenen-cift-darbe/1090), gerçek sensör ile yapay kopyanın açık ayrımını ister. Kullanıcının aktardığı kayıtlı yol/sentetik IMU izni doğrultusunda bu kaynaklar gizlenmez; saha doğrulaması gibi gösterilmez.

@@ -1,3 +1,5 @@
+> Arşiv kaydıdır. Güncel seçim, kaynak örtüşmesi bulguları ve ölçüm kapsamı için [teslim kararına](teslim-karari.md) bakın. 666 seti bağımsız saha doğruluğu sayılmaz.
+
 # Geliştirme ölçümleri ve pilot test ayrıntıları
 
 ### YOLOX yol görüntüsü ölçümleri
