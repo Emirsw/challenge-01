@@ -117,7 +117,7 @@ def main():
         reserved_bytes.update(new_hashes)
 
     # Do not train on a pilot source even if it was included in an older model.
-    pilot = BASE / 'checkout/takimlar/medimotion/test-seti/images'
+    pilot = BASE / 'checkout/takimlar/medimotion/test-setleri/pilot8/images'
     pilot_hashes = [phash(cv2.imread(str(p))) for p in pilot.iterdir() if p.suffix.lower() in ('.jpg', '.png', '.jpeg')]
     blocked, blocked_keys = [], set()
     for record in kept['train']:

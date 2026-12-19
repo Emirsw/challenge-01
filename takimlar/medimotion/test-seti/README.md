@@ -1,15 +1,34 @@
-# Yol kusuru pilot test seti
+# Teslim değerlendirme seti: 493 görüntü
 
-Sekiz karede beş çukur kutusu, üç kasis kutusu ve hedef nesne içermeyen iki kare bulunur. Kutular, model tahminlerine bakılmadan görsel incelemeyle çizildi. Negatif örnekler aynı şehir videosunun farklı anlarından alınmış olup gölge, çatlak ve rögar kapağı içerir. Bu kaynaklar yeni ince ayara eğitim görüntüsü olarak eklenmedi. Pilot çıktıları geliştirme sırasında daha önce incelendiği için sonuç yeni kör test sayılmaz. Tüm eğitim arşivlerine karşı yakın kopya taraması yapılmadı. Küçük ve heterojen set, tekrarlanabilir bir pilot ölçüm sağlar. Ambulans sürüş koşullarını temsil eden daha geniş bir saha seti gerekir.
+Bu klasör resmî `olcum/calistir.py --takim medimotion` yürütücüsünün kullandığı test verisidir. Önceki sekiz görüntülük pilot, görselleri, etiketleri ve atıfları değiştirilmeden [test-setleri/pilot8](../test-setleri/pilot8/README.md) altında korunur; varsayılan koşuya eklenmez.
 
-Fotoğraflar images/ altında, kutular COCO annotations.json dosyasındadır. Kutu biçimi piksel olarak [x, y, genişlik, yükseklik]. Fotoğraflar yeniden boyutlandırıldı ve EXIF verileri çıkarıldı. Görünür plaka, kimlik bilgisi veya yol dışı görüntü içeren alanlara opak maske uygulandı. Görüntüler aşağıdaki kendi lisanslarına tabidir. Bağlantılı kaynak sayfaları üretici atfını ve lisans bildirimini içerir. Yarışma kılavuzu nesne tespiti için YOLO düzenini önerir. Bu paket aynı görselleri ve COCO kutularını yerel değerlendiriciyle kullanır. [Önerilen test biçimi](https://docs.t3gemstone.org/tr/competitions/t3-gemstone-challenge/edge-ai/test-set-formats)
+| Kaynak / etiket | Pozitif görüntü | Kutu |
+|---|---:|---:|
+| RDD2022 D40 / çukur | 361 | 655 |
+| Speed Bump v3 / kasis | 52 | 57 |
+| COCO val2017 / araç | 80 | 318 |
+| Toplam | 493 | 1.030 |
 
-| Dosya | Kaynak ve atıf | Lisans |
-|---|---|---|
-| cukur-01.jpg | [Potholes on road](https://commons.wikimedia.org/wiki/File:Potholes_on_road.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| cukur-02.jpg | [Pothole in an asphalt pavement](https://commons.wikimedia.org/wiki/File:Pothole_in_an_asphalt_pavement.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| cukur-03.jpg | [Potholes on asphalt road 20171023](https://commons.wikimedia.org/wiki/File:Potholes_on_asphalt_road_20171023.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| kasis-01.jpg | [SpeedBump](https://commons.wikimedia.org/wiki/File:SpeedBump.JPG) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
-| kasis-02.jpg | [Speed hump 1](https://commons.wikimedia.org/wiki/File:Speed_hump_1.jpg) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
-| kasis-03.jpg | [Colourful speed hump](https://commons.wikimedia.org/wiki/File:Colourful_speed_hump_-_geograph.org.uk_-_6952246.jpg) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
-| negatif-01.jpg, negatif-02.jpg | [Point of View Shot of a Car Driving in a City](https://www.pexels.com/video/point-of-view-shot-of-a-car-driving-in-a-city-4483547/) | [Pexels lisansı](https://www.pexels.com/license/) |
+Görseller `images/`, kutular `annotations.json` içindedir. Yerel değerlendirici COCO biçimini okur; sınıf kimlikleri 0 çukur, 1 kasis, 2 araçtır. Ana metrik yalnız çukur ve kasis AP50 ortalamasıdır. Mevcut resmî takım betiği araç AP50 üretmez; araç etiketleri korunmuştur. Kaynaklar kendi hedef sınıflarına göre etiketlendiğinden diğer sınıfların eksiksiz etiketlendiği varsayılmaz. Araç görselleri yol sınıfları bakımından doğrulanmış negatif örnekler değildir.
+
+## Seçim ve denetim
+
+666 görüntülük dondurulmuş havuz, daha önce kaydedilmiş 493 içerik SHA256 izin listesiyle süzüldü. Bu liste ilk eğitimle birebir içerik örtüşmelerini ve kasis kaynak adı çakışmalarını dışlar; model skoru veya tahmin başarısına göre yeni örnek seçilmedi. Görsellerin baytları, görüntü kimlikleri ve COCO etiket kayıtları değişmedi. 493 içerik birbirinden farklıdır; tüm görüntüler çözümlenmiş, boyutları ve kutu sınırları denetlenmiştir. Yeni ince ayarın kaynak manifestiyle birebir içerik kesişimi bulunmadı.
+
+Bu set daha önce nihai sürüm seçiminde kullanılmıştır; **yeni bağımsız/kör test veya saha doğruluğu kanıtı değildir**. Yakın kopyalar, sahne korelasyonu ve ön eğitim etkileri tamamen dışlanmadı. Tüm kutuların elle yeniden etiketlenmesi ve bütün görüntülerin kişisel veri denetimi yapılmadı. Yeni kart FPS/AP ölçümü bu hazırlık sırasında yapılmadı.
+
+- [Denetim raporu](../docs/teslim-kanitlari/test493-hazirlama-denetimi.json)
+- [Önceki veri köken kaydı](../docs/teslim-kanitlari/veri-koken-denetimi.json)
+- [Dosya bazlı kaynak, lisans ve SHA256](kaynaklar.json)
+- [İçerik doğrulama listesi](sha256.txt)
+- [Tekrar hazırlama betiği](../training/teslim_testi_hazirla.py)
+
+Doğrulama, bu klasörde: `sha256sum -c sha256.txt`.
+
+## Kaynaklar ve lisanslar
+
+- **RDD2022:** Arya ve diğerleri, [RDD2022 veri kaynağı](https://doi.org/10.6084/m9.figshare.21431547.v1), CC BY 4.0. Yalnız D40 etiketleri çukur sınıfına dönüştürülmüştür; bu pakette yeniden görsel dönüşümü yapılmamıştır.
+- **Speed Bump v3:** Road Safety / Roboflow kullanıcısı, [v3 kaynağı](https://universe.roboflow.com/road-safety/speed-bump-tonyt/dataset/3), CC BY 4.0. Dışa aktarma kaydı 640×640 germe ve yatay çevirme varyantları içerir. Kaynak lisans/ön işleme bildirimi [burada](speed-bump-kaynak.txt) korunur.
+- **COCO val2017:** [COCO](https://cocodataset.org/#termsofuse). Görüntüler tek bir ortak lisansa tabi değildir. Özgün görüntü kimliği, Flickr URL'si, kaynak URL'si ve lisans numarası/adresi `kaynaklar.json` içinde özgün COCO metadatasıyla korunur. 80 görselin 59'unda NonCommercial, 20'sinde NoDerivs koşulu vardır (kümeler örtüşür). Bunlar MIT veya CC BY 4.0 olarak yeniden lisanslanmamıştır. Tam üretici atıfları ve dosya bazlı yeniden dağıtım uygunluğu ayrıca tamamlanmalıdır; metadata kaydı tek başına hak temizliği değildir.
+
+Bu yerel hazırlık, tüm görseller için yayın hakkının veya kişisel veri uygunluğunun kesinleştirildiği anlamına gelmez. Bu kontroller tamamlanmadan açık depoya yayın yapılmamalıdır.

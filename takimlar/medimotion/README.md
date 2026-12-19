@@ -36,6 +36,8 @@ sudo bash -c 'source /opt/t3-edgeai-env && unshare --net -- python3 takimlar/med
 
 Bu ikinci komut yalnız takımın değerlendirme kodunu ağ yalıtımıyla çalıştırır; resmî yürütücünün kurulum, sanal ortam ve commit kaydı adımlarını çalıştırmaz. ABBA karşılaştırması da mevcut paketlerle ayrı test betiğinde yapıldı.
 
+Varsayılan `test-seti/` artık **493 görüntü ve 1.030 kutu** içerir: 361 çukur görüntüsünde 655 kutu, 52 kasis görüntüsünde 57 kutu ve 80 araç görüntüsünde 318 kutu. Ana metrik çukur/kasis AP50 ortalamasıdır; mevcut takım betiği araç AP50 üretmez. Bu set önceden sürüm seçiminde kullanılmıştır; bağımsız nihai test değildir. [Veri kapsamı, kaynaklar ve denetim](test-seti/README.md). Önceki [sekiz görüntülük pilot](test-setleri/pilot8/README.md) değiştirilmeden korunur; varsayılan teste katılmaz. Bu hazırlık için yeni kart ölçümü henüz yapılmadı.
+
 Canlı arayüzü mevcut kart ortamında açmak için, repo kökünden:
 
 ~~~bash
@@ -56,6 +58,8 @@ USB ağındaki tarayıcıdan [kart arayüzünü](http://192.168.7.2:8765/) açı
 - **Başlangıç/kaynaklar:** [TI YOLOX kodu](https://github.com/TexasInstruments/edgeai-yolox), [ilk ağırlık](https://software-dl.ti.com/jacinto7/esd/modelzoo/latest/models/vision/detection/coco/edgeai-yolox/yolox_nano_ti_lite_26p1_41p8_checkpoint.pth), [RDD2022](https://doi.org/10.6084/m9.figshare.21431547.v1), [Speed Bump v3](https://universe.roboflow.com/road-safety/speed-bump-tonyt/dataset/3), [COCO](https://cocodataset.org/#download).
 
 ## Sonuçlar
+
+Aşağıdaki tablo başlangıç ana sürümünün arşiv ölçümleridir. Yeni varsayılan 493 setiyle seçilen teslim modelinin resmî yürütücü sonucu henüz ölçülmedi. Önceki iki sürümün [ayrıntılı karşılaştırması](docs/teslim-karari.md) ayrı protokol kaydıdır.
 
 | Veri / ana metrik | Ana sürüm (1ba7818) |
 |---|---:|
@@ -83,5 +87,5 @@ Codex, önceki veri hazırlama, IMU/kalibrasyon geliştirmesi, model aktarımı 
 - **Takım:** MediMotion; **takım kaptanı:** Emirsw. Üye/forum üyeliği, varsa lise danışmanı ve onay koşulları ekip tarafından teyit edilmelidir; bu incelemede doğrulanmadı.
 - **Proje lisansı:** [MIT](LICENSE). Veri ve hazır model hakları bu lisansla otomatik değişmez.
 - **Kod/kütüphaneler:** [TI edgeai-yolox Apache-2.0](https://github.com/TexasInstruments/edgeai-yolox), [ONNX Runtime MIT](https://github.com/microsoft/onnxruntime/blob/main/LICENSE), [OpenCV](https://opencv.org/license/), [NumPy](https://numpy.org/doc/stable/license.html), [pycocotools](https://github.com/ppwwyyxx/cocoapi/blob/master/license.txt).
-- **Veri:** RDD2022 ve Speed Bump v3 CC BY 4.0; [COCO etiketleri/görüntü koşulları](https://cocodataset.org/#termsofuse), [pilot atıfları ve ayrı lisansları](test-seti/README.md).
+- **Veri:** RDD2022 ve Speed Bump v3 CC BY 4.0; [COCO etiketleri/görüntü koşulları](https://cocodataset.org/#termsofuse), [493 setinin kaynak ve lisans denetimi](test-seti/README.md), [pilot atıfları ve ayrı lisansları](test-setleri/pilot8/README.md). COCO görsellerinde NC/ND koşulları bulunur; dosya bazlı atıf ve yeniden dağıtım denetimi tamamlanmadan yayın yapılmamalıdır.
 - İlk TI checkpoint dosyasına özgü yeniden dağıtım lisansı, tüm görsel hakları ve demo kişisel veri kontrolleri bu incelemede kesinleştirilmedi; [teslim denetimindeki](docs/teslim-denetimi.md) açık maddeler yayımdan önce tamamlanmalıdır.

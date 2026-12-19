@@ -1,5 +1,11 @@
 # Keep the Linux entry points portable when checked out on Windows.
 *.sh text eol=lf
 *.py text eol=lf
+test-seti/annotations.json text eol=lf
+test-seti/kaynaklar.json text eol=lf
+test-seti/siniflar.txt text eol=lf
+test-seti/sha256.txt text eol=lf
+# Preserve the archived pilot's exact working-copy bytes and recorded hashes.
+test-setleri/pilot8/** -text whitespace=cr-at-eol
 # Preserve the device's raw log, including driver-emitted trailing spaces.
 docs/teslim-kanitlari/kart-karsilastirma.log -text -whitespace
