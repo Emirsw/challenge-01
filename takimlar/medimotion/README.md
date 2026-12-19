@@ -34,7 +34,7 @@ Bu senaryo, ilk kullanımın tamamlayıcısıdır: **geçmiş ambulans kayıtlar
 
 ### Mevcut prototipin kapsamı
 
-Mevcut prototip, kayıtlı yol videosunda çukur ve kasis tespitini T3 Gemstone O1 üzerinde çalıştırır; sonuçları web arayüzünde kutu ve renkli kaplamayla gösterir. Arayüzdeki IMU verisi ve konfor puanı sentetik demo senaryosuna aittir.
+Mevcut prototipte, TI YOLOX-Nano-Lite tabanlı modelimi çukur, kasis ve araç görüntülerinden oluşan veri setleriyle ince ayar (fine-tuning) yaparak geliştirdim. Modeli T3 Gemstone O1 üzerinde çalıştırmak için ONNX biçimine aktarıp TIDL INT8 için derledim. Prototip, kayıtlı yol videosunda çukur ve kasis tespitini tamamen kart üzerinde çalıştırır; sonuçları web arayüzünde kutu ve renkli kaplamayla gösterir. Arayüzdeki IMU verisi ve konfor puanı sentetik demo senaryosuna aittir.
 
 Gerçek ambulanslardan ortak veri toplama, konumlandırılmış yol kayıtları, gerçek IMU tabanlı konfor puanlaması, rota önerisi ve drone–ambulans veri paylaşımı henüz uygulanmış veya sahada doğrulanmış değildir. Bunlar projenin hedeflenen geliştirme senaryolarıdır.
 
