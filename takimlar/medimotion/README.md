@@ -36,7 +36,7 @@ sudo bash -c 'source /opt/t3-edgeai-env && unshare --net -- python3 takimlar/med
 
 Bu ikinci komut yalnız takımın değerlendirme kodunu ağ yalıtımıyla çalıştırır; resmî yürütücünün kurulum, sanal ortam ve commit kaydı adımlarını çalıştırmaz. ABBA karşılaştırması da mevcut paketlerle ayrı test betiğinde yapıldı.
 
-Varsayılan `test-seti/` artık **493 görüntü ve 1.030 kutu** içerir: 361 çukur görüntüsünde 655 kutu, 52 kasis görüntüsünde 57 kutu ve 80 araç görüntüsünde 318 kutu. Ana metrik çukur/kasis AP50 ortalamasıdır; mevcut takım betiği araç AP50 üretmez. Bu set önceden sürüm seçiminde kullanılmıştır; bağımsız nihai test değildir. [Veri kapsamı, kaynaklar ve denetim](test-seti/README.md). Önceki [sekiz görüntülük pilot](test-setleri/pilot8/README.md) değiştirilmeden korunur; varsayılan teste katılmaz. Bu hazırlık için yeni kart ölçümü henüz yapılmadı.
+Varsayılan `test-seti/` artık **493 görüntü ve 1.030 kutu** içerir: 361 çukur görüntüsünde 655 kutu, 52 kasis görüntüsünde 57 kutu ve 80 araç görüntüsünde 318 kutu. Ana metrik çukur/kasis AP50 ortalamasıdır; mevcut takım betiği araç AP50 üretmez. Bu set önceden sürüm seçiminde kullanılmıştır; bağımsız nihai test değildir. [Veri kapsamı, kaynaklar ve denetim](test-seti/README.md). Önceki [sekiz görüntülük pilot](test-setleri/pilot8/README.md) değiştirilmeden korunur; varsayılan teste katılmaz. 493 görüntülük setin resmî kart koşusu aşağıdaki Sonuçlar bölümünde verilmiştir.
 
 Canlı arayüzü mevcut kart ortamında açmak için, repo kökünden:
 
@@ -59,16 +59,17 @@ USB ağındaki tarayıcıdan [kart arayüzünü](http://192.168.7.2:8765/) açı
 
 ## Sonuçlar
 
-Aşağıdaki tablo başlangıç ana sürümünün arşiv ölçümleridir. Yeni varsayılan 493 setiyle seçilen teslim modelinin resmî yürütücü sonucu henüz ölçülmedi. Önceki iki sürümün [ayrıntılı karşılaştırması](docs/teslim-karari.md) ayrı protokol kaydıdır.
+Kullanıcının paylaştığı resmî yürütücü çıktısına göre, 19 Aralık 2026 tarihli koşu `ea6996561edbcec34139654a2acee8747f6ab7a5` commit'ini, commit dışı değişiklik olmadan **493 görüntü** üzerinde başarıyla değerlendirdi. `sudo python3 olcum/calistir.py --takim medimotion` yürütücüsü kurulum aşamasını tamamladı; değerlendirme internetsiz, root yetkisiyle ve TIDL kullanılarak çalıştı. Ortam Ubuntu 24.04 LTS, Python 3.12.3 ve EdgeAI 11.0'dır.
 
-| Veri / ana metrik | Ana sürüm (1ba7818) |
-|---|---:|
-| 666 iç test, yol mAP50 | 0,6496 |
-| 493 örtüşmesi azaltılmış tanı alt kümesi, yol mAP50 | 0,6139 |
-| 8 görüntülük pilot, yol mAP50 | 0,1353 |
-| 666 iç test, işlem FPS ortalaması | 51,30 |
-| Pilot, işlem FPS ortalaması | 47,17 |
-| Etiketsiz örnek video, işlem FPS ortalaması | 41,41 |
+- **Çukur/kasis mAP50:** 0,6323
+- **Çukur AP50:** 0,4017
+- **Kasis AP50:** 0,8629
+- **İşlem FPS:** 25,93
+- **Ortalama işlem gecikmesi:** 38,57 ms
+- **p95 işlem gecikmesi:** 67,32 ms
+- **TIDL çağrısı:** 597
+
+FPS, `1000 / ortalama işlem süresi (ms)` olarak hesaplanır; önişleme, ağ çağrıları ve son işlemeyi kapsar. Görüntü dosyası okuma ve tarayıcı gösterimi bu süreye dahil değildir. Bu koşu tek bir kart ölçümüdür; 493 setinin daha önce sürüm seçiminde kullanılmış olması nedeniyle bağımsız nihai test sayılmaz. [Veri kapsamı ve sınırlamalar](test-seti/README.md), [önceki ayrıntılı karşılaştırma](docs/teslim-karari.md).
 
 ## Demo videosu
 
