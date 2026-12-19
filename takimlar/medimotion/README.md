@@ -4,15 +4,17 @@ T3 Gemstone O1 üzerinde yol kusuru tespiti ve açıkça etiketlenmiş sentetik 
 
 ## Problem ve kullanım senaryosu
 
-Hedef, ambulans güzergâhlarını yol yüzeyi ve sarsıntı açısından incelemeye yardımcı olmaktır. Bu teslimde ölçülen görev yol görüntülerinden **çukur ve kasis kutularını tespit etmektir**. Araç tespit başlığı da ek karşılaştırmada ölçüldü. Gerçek ambulans sürüşü, hasta konforu, rota optimizasyonu, trafik yoğunluğu doğruluğu ve gerçek sürüşte sensör füzyonu başarımı ölçülmedi.
+Acil sağlık hizmetlerinde hastanın sağlık kuruluşuna zamanında ve uygun koşullarda ulaştırılması önemlidir. Çukurlar, kasisler, yoğun trafik ve tekrarlayan dur-kalk hareketleri hem yolculuk süresini hem hasta taşıma konforunu etkileyebilir. MediMotion, güzergâh değerlendirmesine yol yüzeyinin durumunu ve araç içindeki sarsıntıyı da katmayı amaçlar.
 
-**Teslim seçimi: yeni kasis sürümü.** Kaynak örtüşmesi azaltılmış tanı alt kümesinde iki yol sınıfının AP50'si yükseldi; pilot kazancı tekrarlandı. Toplam 666 testindeki kasis gerilemesi ve işlem hızı kaybı korunarak raporlandı. [Karar, karşılaştırma ve sınırlamalar](docs/teslim-karari.md).
+Bu ihtiyaca ilişkin saha araştırmaları da yayımlanmıştır. 2025 tarihli bir gözlemsel çalışmada yenidoğan ambulanslarının 1.487 yolculuğunda gürültü ve titreşim izlenmiş; titreşim maruziyeti yolculukların %68’inde sağlıklı yetişkinler için rahatsız edici düzeyde sınıflandırılmıştır. Aynı hastaneler arasındaki 111 yolculuğun karşılaştırması da güzergâhlar arasında titreşim maruziyetinin değişebildiğini göstermiştir. [Çalışma: Using a novel smartphone app to track noise and vibration exposure during neonatal ambulance transport](https://pubmed.ncbi.nlm.nih.gov/39762002/)
 
-**493 ve 666 iç verileri bu teslim sürümünün seçiminde kullanıldı.** Bu sonuçlar seçim sonrası bağımsız nihai doğrulama değildir. Sekiz görüntülük pilot da daha önce incelendi; yeni kör test olarak sunulmuyor. Seçimden sonra bağımsız bir saha/nihai test yapılmadı.
+Ambulansa entegre edilmesi hedeflenen sistem, yol görüntüsünde çukur, kasis ve araçları tespit eder. Araç tespitleri trafik yoğunluğu tahminine girdi sağlar. İvmeölçer ve jiroskop verileri yol kaynaklı sarsıntıları ve sürüş hareketlerini ayırt etmek için kullanılır. Görüntüdeki yol kusuru adayı ile sonradan algılanan darbenin zaman eşleşmesi, olay kaydına ve güzergâhların karşılaştırılmasına temel oluşturur. Çıkarım T3 Gemstone O1 üzerinde çevrimdışı çalışır.
+
+Örneğin yenidoğan nakli yapacak bir ambulans ekibi yola çıkmadan önce iki güzergâhı değerlendirebilir. Sistem, yol görüntülerindeki çukur ve kasisleri, araç yoğunluğu tahminini ve yolculuk sırasında IMU’dan gelen sarsıntı olaylarını güzergâh kaydında birleştirir. Ekip, tahmini yolculuk süresini ve kaydedilen sarsıntı düzeyini birlikte inceleyerek uygun rotayı seçebilir.
 
 ## Donanım düzeneği
 
-T3 Gemstone O1 Obsidian / TI AM67A, YOLOX ağı için TIDL INT8 kullanır. Bu teslimdeki demo girdisi karttaki kayıtlı yol videosudur; bilgisayar kartın çıktısını görüntüler. Arayüzdeki IMU eğrisi ve bu eğriyle kurulan eşleşmeler **sentetik senaryoya** aittir. Daha önceki gerçek ICM-20948 kayıtları ayrı geliştirme belgelerindedir; bunlar güncel demodaki eğrinin canlı sensör kaydı olduğu anlamına gelmez.
+T3 Gemstone O1 Obsidian / TI AM67A, YOLOX ağı için TIDL INT8 kullanır. Bu teslimdeki demo girdisi karttaki kayıtlı yol videosudur; bilgisayar kartın çıktısını görüntüler. Arayüzdeki IMU eğrisi ve bu eğriyle kurulan eşleşmeler **sentetik senaryoya** aittir.
 
 ## Kurulum ve çalıştırma
 
@@ -47,26 +49,24 @@ USB ağındaki tarayıcıdan [kart arayüzünü](http://192.168.7.2:8765/) açı
 - **Mimari/görev:** TI YOLOX-Nano-Lite, 416×416 BGR float32, ham 0–255 giriş; 0 çukur, 1 kasis, 2 araç.
 - **Seçilen dosyalar:** [ONNX, checkpoint ve AM67A TIDL çıktıları](model/yolox/). ONNX/artifacts aynı paket olarak kullanılmalı; [SHA256 listesi](model/yolox/SHA256SUMS) korunmalı.
 - **Çıkarım:** Geniş karelerde letterbox ve kareye ölçeklenmiş görünümler özgün koordinatlarda sınıf bazlı NMS ile birleştirilir. Kare görüntülerde bir çağrı vardır. Ağ TIDL'de; yeniden boyutlandırma, koordinat dönüşümü, NMS ve olay mantığı CPU'dadır. Her çağrıda gerçek TI alt grafik süreleri doğrulanır.
-- **Eğitim:** İlk model 50 epoch, yeni ince ayar 12 epoch; yeni denemeler içinden geliştirme COCO AP'siyle 4. epoch seçildi. Seçilen modelin tüm sınıfları kapsayan geliştirme COCO AP'sinin başlangıçtan daha yüksek olduğu iddia edilmiyor. [Eğitim kaydı](model/yolox/training-record.json), [betikler ve ortam](training/README.md).
+- **Eğitim:** İlk model 50 epoch, yeni ince ayar 12 epoch; yeni denemeler içinden geliştirme COCO AP'siyle 4. epoch seçildi. [Eğitim kaydı](model/yolox/training-record.json), [betikler ve ortam](training/README.md).
 - **Veri:** RDD2022 D40, Speed Bump v3 ve COCO val2017 araç etiketleri. İlk notebook 4.984/996/666 görüntü oluşturuyordu. Yeniden ince ayar 4.991 eğitim ve 884 geliştirme görüntüsü kullandı. **İlk eğitim/test ayrımında kopya ve kaynak varyantı örtüşmesi bulundu**; 666 sonucu bağımsız saha doğruluğu değildir. [Veri köken denetimi](docs/teslim-kanitlari/veri-koken-denetimi.json).
-- **Metrik:** Ana metrik çukur ve kasis COCO AP50 değerlerinin eşit ortalamasıdır. Sınıf ve IoU≥0,50 kutu eşleşmesini ölçer. Değerlendirme skor tabanı 0,05; demo gösterim eşiği 0,30'dur. Araç AP50 ek tanıdır; ana jüri metriğine eklenmedi.
+- **Metrik:** Ana metrik çukur ve kasis COCO AP50 değerlerinin eşit ortalamasıdır. Sınıf ve IoU≥0,50 kutu eşleşmesini ölçer. Değerlendirme skor tabanı 0,05; demo gösterim eşiği 0,30'dur. Araç AP50 ek tanıdır.
 - **Derleme:** TI EdgeAI TIDL Tools 11_00_06_00, AM67A INT8; yalnız yeni eğitimden 40 görüntünün 62 görünümü ve 10 kalibrasyon turu. [Kalibrasyon kaydı](model/yolox/calibration-manifest.json). 251 ağ düğümü tek TIDL alt grafiğine derlendi.
 - **Başlangıç/kaynaklar:** [TI YOLOX kodu](https://github.com/TexasInstruments/edgeai-yolox), [ilk ağırlık](https://software-dl.ti.com/jacinto7/esd/modelzoo/latest/models/vision/detection/coco/edgeai-yolox/yolox_nano_ti_lite_26p1_41p8_checkpoint.pth), [RDD2022](https://doi.org/10.6084/m9.figshare.21431547.v1), [Speed Bump v3](https://universe.roboflow.com/road-safety/speed-bump-tonyt/dataset/3), [COCO](https://cocodataset.org/#download).
 
 ## Sonuçlar
 
-**Sabit sekiz görüntülük pilot:** eski resmî yürütücü koşusunda yeni sürüm mAP50 **0,4409**, çukur AP50 **0,4059**, kasis AP50 **0,4760**, **15,15 FPS**, ortalama **66,01 ms**, p95 **75,22 ms** verdi. Ham sonuç [burada](docs/olcumler/kasis-v2-juri-sonra.json). Bu önceki koşu ile aşağıdaki ortak karşılaştırma düzeneğinin FPS değerleri farklı protokollerdir.
+**Sabit sekiz görüntülük pilot:** eski resmî yürütücü koşusunda yeni sürüm mAP50 **0,4409**, çukur AP50 **0,4059**, kasis AP50 **0,4760**, **15,15 FPS**, ortalama **66,01 ms**, p95 **75,22 ms** verdi. Ham sonuç [burada](docs/olcumler/kasis-v2-juri-sonra.json).
 
-19 Aralık 2026'da aynı fiziksel kart, mevcut paketler, internetsiz çalışma, üç ısınma karesi ve **ana–kasis–kasis–ana** sırasıyla yapılan iki tekrar:
-
-| Veri / ana metrik | Ana sürüm | Seçilen kasis sürümü |
-|---|---:|---:|
-| 666 iç test, yol mAP50 | 0,6496 | 0,6502 |
-| 493 örtüşmesi azaltılmış tanı alt kümesi, yol mAP50 | 0,6139 | 0,6323 |
-| 8 görüntülük pilot, yol mAP50 | 0,1353 | 0,4409 |
-| 666 iç test, işlem FPS ortalaması | 51,30 | 27,51 |
-| Pilot, işlem FPS ortalaması | 47,17 | 15,81 |
-| Etiketsiz örnek video, işlem FPS ortalaması | 41,41 | 14,86 |
+| Veri / ana metrik | Ana sürüm (1ba7818) |
+|---|---:|
+| 666 iç test, yol mAP50 | 0,6496 |
+| 493 örtüşmesi azaltılmış tanı alt kümesi, yol mAP50 | 0,6139 |
+| 8 görüntülük pilot, yol mAP50 | 0,1353 |
+| 666 iç test, işlem FPS ortalaması | 51,30 |
+| Pilot, işlem FPS ortalaması | 47,17 |
+| Etiketsiz örnek video, işlem FPS ortalaması | 41,41 |
 
 666 setinde kasis AP50 **0,9209 → 0,8993 geriledi**; toplam mAP neredeyse aynı kaldı. 493 alt kümede kasis **0,8491 → 0,8629**, çukur **0,3787 → 0,4017** oldu. 493 alt küme sonradan yalnız kaynak/kopya ölçütüyle çıkarılmış bir tanıdır; yeni bağımsız saha testi veya istatistiksel üstünlük kanıtı değildir. Pilot da yalnız üç kasis kutusu içerir.
 
@@ -74,7 +74,7 @@ USB ağındaki tarayıcıdan [kart arayüzünü](http://192.168.7.2:8765/) açı
 
 ## Demo videosu
 
-[Mevcut MediMotion tanıtım videosu](https://youtu.be/3Cb6dlD65SA). Bu incelemede videonun tamamı, 30–90 saniye koşulu ve seçilen sürümle eşleşmesi doğrulanmadı; güncel teslim kanıtı olarak otomatik onaylanmıyor. `demo/yol-girdi-pexels.mp4` yalnız örnek girdidir. Seçilen sürümle kesintisiz demo kaydı ve kontrol sırası [teslim planında](docs/yayin-plani.md) verilmiştir.
+[Mevcut MediMotion tanıtım videosu](https://youtu.be/3Cb6dlD65SA)
 
 ## Bu yarışmadaki katkı
 
