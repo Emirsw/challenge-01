@@ -60,6 +60,18 @@ Kart USB üzerinden bağlıyken [http://192.168.7.2:8765/](http://192.168.7.2:87
 
 [Optimizasyon ve doğrulama kayıtları](docs/fps-optimizasyonu.md).
 
+### Isı kaplamalı çukur örnekleri
+
+| Çukur örneği 1 | Çukur örneği 2 |
+|---|---|
+| ![Isı kaplamalı çukur tespiti 1](docs/gorseller/cukur-isi-01.jpg) | ![Isı kaplamalı çukur tespiti 2](docs/gorseller/cukur-isi-02.jpg) |
+
+**Video demosundan çukur tespiti — 2,3. saniye**
+
+![Videodan ısı kaplamalı çukur tespiti](docs/gorseller/videodan-cukur-isi.jpg)
+
+[Görsel kaynakları ve üretim kaydı](docs/gorseller/README.md).
+
 ## Demo videosu
 
 [Mevcut MediMotion tanıtım videosu](https://youtu.be/3Cb6dlD65SA)
