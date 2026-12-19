@@ -6,6 +6,8 @@ T3 Gemstone O1 üzerinde yol kusuru tespiti ve açıkça etiketlenmiş sentetik 
 
 Acil sağlık hizmetlerinde hastanın sağlık kuruluşuna zamanında ulaştırılması kadar, yolculuk sırasında maruz kaldığı sarsıntının azaltılması da önemlidir. Çukur, kasis ve bozuk yol yüzeyleri hasta taşıma konforunu etkileyebilir. MediMotion, yol görüntülerinden elde edilen tespitleri yolculuk verileriyle birleştirerek ambulans ekiplerine güzergâh değerlendirmesinde yardımcı olmayı amaçlar.
 
+Bu ihtiyacı destekleyen bir saha çalışmasında, 1.487 hastaneler arası ambulans yolculuğunda gürültü ve titreşim verileri toplanmıştır. Hasta taşınan yolculukların yaklaşık %68’inde ortalama titreşim, sağlıklı yetişkinler için konforlu kabul edilen aralığın üzerinde bulunmuştur. Aynı hastaneler arasındaki iki rotada yapılan 111 yolculuğun karşılaştırılması, yol türüne göre titreşim maruziyetinin değişebildiğini göstermiştir. Bu bulgular güzergâh değerlendirme ihtiyacını destekler; MediMotion’un klinik yararını veya yenidoğanlar için güvenli titreşim sınırını kanıtlamaz. [Partridge ve diğerleri (2025), Using a novel smartphone app to track noise and vibration exposure during neonatal ambulance transport](https://pubmed.ncbi.nlm.nih.gov/39762002/); [açık erişim tam metin](https://pmc.ncbi.nlm.nih.gov/articles/PMC12229049/).
+
 ### 1. Ambulanslardan toplanan verilerle güzergâh değerlendirmesi
 
 Bu senaryoda MediMotion, ambulansın ön kamerasından alınan yol görüntülerini araç üzerindeki T3 Gemstone O1 kartında işler. Tespit edilen çukur ve kasislerin konum ve zaman bilgileriyle kaydedilmesi; gerçek IMU ölçümleriyle yolculuk sırasında oluşan sarsıntının değerlendirilmesi hedeflenir.
