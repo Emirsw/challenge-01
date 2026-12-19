@@ -54,6 +54,19 @@ python3 src/degerlendir_tam.py --cpu --test-seti test-seti --sonuc cpu-sonuc.jso
 - **TIDL ve CPU görevleri:** Ağın 251 ONNX düğümü tek TIDL alt grafiğine derlenir. Video okuma, boyutlandırma, kutu koordinatlarının dönüşümü ve olay eşleştirme CPU’da yürütülür. Tam kare çıkarımı, geniş görüntülerde letterbox ve kareye ölçeklenmiş görünümleri birleştirir; kare görüntülerde bir çağrı kullanır. Canlı gösterimdeki parçalı mod da çözünürlüğe göre ölçeklenir ve sınıf bazında kutuları birleştirir. Bildirilen kare süresi bütün görünümleri kapsar.
 - **Başlangıç modeli:** COCO ön eğitimli TI YOLOX-Nano-Lite. YOLOX uygulama kodu Apache-2.0 lisanslıdır. Başlangıç ağırlığının dosyaya özgü lisans beyanı ayrıca doğrulanmalı. [TI kodu ve lisansı](https://github.com/TexasInstruments/edgeai-yolox) · [Başlangıç ağırlığı](https://software-dl.ti.com/jacinto7/esd/modelzoo/latest/models/vision/detection/coco/edgeai-yolox/yolox_nano_ti_lite_26p1_41p8_checkpoint.pth)
 
+## Güncel kart ölçümü
+
+| Sabit 8 görüntülük jüri pilotu | Önce | Sonra |
+|---|---:|---:|
+| mAP@0,5 | 0,1353 | 0,4409 |
+| Çukur AP50 | 0,2706 | 0,4059 |
+| Kasis AP50 | 0,0000 | 0,4760 |
+| FPS | 39,17 | 15,15 |
+| Ortalama gecikme (ms) | 25,53 | 66,01 |
+| p95 gecikme (ms) | 36,97 | 75,22 |
+
+19 Aralık 2026'da aynı resmî jüri betiği, sabit pilot ve mAP tanımıyla ölçüldü. Yeni model geniş karelerde iki TIDL çıkarımı kullanır; hız maliyeti tabloya dahildir. Ek 666 görüntülük iç testte mAP 0,6496 → 0,6502; kasis AP50 0,9209 → 0,8993 geriledi. Sekiz görüntülük pilot, genel saha başarısının kanıtı değildir. [Tam karşılaştırma ve sınırlamalar](docs/kasis-iyilestirme-sonucu.md).
+
 ## Önceki sürümün arşivlenmiş iç test sonucu
 
 | Ölçüm | Değer |
