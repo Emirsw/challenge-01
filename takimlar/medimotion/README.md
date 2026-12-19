@@ -4,13 +4,37 @@ T3 Gemstone O1 üzerinde yol kusuru tespiti ve açıkça etiketlenmiş sentetik 
 
 ## Problem ve kullanım senaryosu
 
-Acil sağlık hizmetlerinde hastanın sağlık kuruluşuna zamanında ve uygun koşullarda ulaştırılması önemlidir. Çukurlar, kasisler, yoğun trafik ve tekrarlayan dur-kalk hareketleri hem yolculuk süresini hem hasta taşıma konforunu etkileyebilir. MediMotion, güzergâh değerlendirmesine yol yüzeyinin durumunu ve araç içindeki sarsıntıyı da katmayı amaçlar.
+Acil sağlık hizmetlerinde hastanın sağlık kuruluşuna zamanında ulaştırılması kadar, yolculuk sırasında maruz kaldığı sarsıntının azaltılması da önemlidir. Çukur, kasis ve bozuk yol yüzeyleri hasta taşıma konforunu etkileyebilir. MediMotion, yol görüntülerinden elde edilen tespitleri yolculuk verileriyle birleştirerek ambulans ekiplerine güzergâh değerlendirmesinde yardımcı olmayı amaçlar.
 
-Bu ihtiyaca ilişkin saha araştırmaları da yayımlanmıştır. 2025 tarihli bir gözlemsel çalışmada yenidoğan ambulanslarının 1.487 yolculuğunda gürültü ve titreşim izlenmiş; titreşim maruziyeti yolculukların %68’inde sağlıklı yetişkinler için rahatsız edici düzeyde sınıflandırılmıştır. Aynı hastaneler arasındaki 111 yolculuğun karşılaştırması da güzergâhlar arasında titreşim maruziyetinin değişebildiğini göstermiştir. [Çalışma: Using a novel smartphone app to track noise and vibration exposure during neonatal ambulance transport](https://pubmed.ncbi.nlm.nih.gov/39762002/)
+### 1. Ambulanslardan toplanan verilerle güzergâh değerlendirmesi
 
-Ambulansa entegre edilmesi hedeflenen sistem, yol görüntüsünde çukur, kasis ve araçları tespit eder. Araç tespitleri trafik yoğunluğu tahminine girdi sağlar. İvmeölçer ve jiroskop verileri yol kaynaklı sarsıntıları ve sürüş hareketlerini ayırt etmek için kullanılır. Görüntüdeki yol kusuru adayı ile sonradan algılanan darbenin zaman eşleşmesi, olay kaydına ve güzergâhların karşılaştırılmasına temel oluşturur. Çıkarım T3 Gemstone O1 üzerinde çevrimdışı çalışır.
+Bu senaryoda MediMotion, ambulansın ön kamerasından alınan yol görüntülerini araç üzerindeki T3 Gemstone O1 kartında işler. Tespit edilen çukur ve kasislerin konum ve zaman bilgileriyle kaydedilmesi; gerçek IMU ölçümleriyle yolculuk sırasında oluşan sarsıntının değerlendirilmesi hedeflenir.
 
-Örneğin yenidoğan nakli yapacak bir ambulans ekibi yola çıkmadan önce iki güzergâhı değerlendirebilir. Sistem, yol görüntülerindeki çukur ve kasisleri, araç yoğunluğu tahminini ve yolculuk sırasında IMU’dan gelen sarsıntı olaylarını güzergâh kaydında birleştirir. Ekip, tahmini yolculuk süresini ve kaydedilen sarsıntı düzeyini birlikte inceleyerek uygun rotayı seçebilir.
+Farklı ambulansların zaman içinde aynı yol kesimlerinden topladığı kayıtlar, yol ağına ilişkin ortak bir veri birikimi oluşturur. Böylece güzergâhlar yalnızca tahmini ulaşım süresine göre değil, yol yüzeyinin durumu ve önceki geçişlerde ölçülen sarsıntı düzeyine göre de karşılaştırılabilir.
+
+Amaç, **yol kesimleri ve güzergâhlar için bir konfor puanı** üretmektir. Ambulans ekibi, alternatif rotaların tahmini sürelerini ve konfor puanlarını birlikte inceleyerek hasta durumu ve görevin aciliyetine uygun bir seçim yapabilir. Sistem, sağlık ekibinin kararını destekleyen ek bilgi sağlar.
+
+Örneğin iki güzergâh arasında kısa bir süre farkı varsa, önceki ambulans geçişlerinde daha az sarsıntı kaydedilen yol tercih edilebilir. Tekrarlanan geçişlerden gelen yeni kayıtlarla yol durumunun güncellenmesi; eski, tek seferlik veya birbiriyle çelişen ölçümlerin ayrıca değerlendirilmesi hedeflenir.
+
+![Ambulansın ön kamerasıyla yol analizi ve alternatif güzergâhların değerlendirilmesi](docs/gorseller/ambulans-rota-analizi.png)
+
+### 2. Drone destekli ileri yol analizi
+
+Bu senaryoda MediMotion’un, ambulansın ön kamerasına ek olarak drone üzerinde çalışan bir yol analiz bileşeniyle kullanılması hedeflenir. Ambulansın ilerleyeceği yol hakkında yeterli bilgi bulunmadığında veya zorlu bir yol kesimine girileceğinde, uygun uçuş koşulları ve izinler altında drone ile ön inceleme yapılması öngörülür.
+
+Drone, ambulansın önündeki yol kesimini havadan görüntüler. Drone üzerindeki O1 kartında çalışan modelin çukur, kasis ve bozuk yüzey adaylarını tespit etmesi; sonuçların konum, zaman ve güven skoru bilgileriyle ambulansa aktarılması amaçlanır.
+
+Ambulans ekibi bu bilgileri, henüz ulaşmadığı yol kesiminin durumunu değerlendirmek için kullanabilir. Yaklaşan bir bozuk zemin bölgesi için önceden uyarı verilmesi, uygun hızın belirlenmesine ve gerekirse alternatif yolun değerlendirilmesine yardımcı olabilir. Drone’dan gelen kayıtların daha sonra ortak güzergâh veri birikimine eklenmesi de hedeflenir.
+
+Bu senaryo, ilk kullanımın tamamlayıcısıdır: **geçmiş ambulans kayıtları güzergâhın önceki durumunu, drone ise ilerideki belirli bir kesimin güncel görünümünü sağlar.** Havadan çekim açısı, uçuş yüksekliği ve görüntü ölçeği araç kamerasından farklı olduğundan, drone kullanımına yönelik model doğrulaması ayrıca yapılmalıdır.
+
+![Ambulansın önünde ilerleyen drone ile yol taraması ve analiz verisinin ambulansa aktarılması](docs/gorseller/ambulans-drone-yol-analizi.png)
+
+### Mevcut prototipin kapsamı
+
+Mevcut prototip, kayıtlı yol videosunda çukur ve kasis tespitini O1 üzerinde çalıştırır; sonuçları web arayüzünde kutu ve renkli kaplamayla gösterir. Arayüzdeki IMU verisi ve konfor puanı sentetik demo senaryosuna aittir.
+
+Gerçek ambulanslardan ortak veri toplama, konumlandırılmış yol kayıtları, gerçek IMU tabanlı konfor puanlaması, rota önerisi ve drone–ambulans veri paylaşımı henüz uygulanmış veya sahada doğrulanmış değildir. Bunlar projenin hedeflenen geliştirme senaryolarıdır.
 
 ## Donanım düzeneği
 
