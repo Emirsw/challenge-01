@@ -31,10 +31,10 @@ Betik bağımlılıkları hazırlar ve [493 görüntülük test setini](test-set
 Kayıtlı yol videosuyla demoyu başlatın:
 
 ~~~bash
-sudo bash -c 'source /opt/t3-edgeai-env && cd takimlar/medimotion && python3 -u src/canli_yol.py --host 0.0.0.0 --port 8765 --video demo/yol-girdi-pexels.mp4'
+sudo bash -c 'source /opt/t3-edgeai-env && cd takimlar/medimotion && python3 -u src/canli_yol.py --host 0.0.0.0 --port 8765 --video demo/yol-girdi-30fps.mp4'
 ~~~
 
-Kart USB üzerinden bağlıyken tarayıcıda **http://192.168.7.2:8765/** adresini açın (IP: `192.168.7.2`, port: `8765`) ve tam kare modunu seçin. Demo sentetik IMU kullanır. Durdurmak için terminalde `Ctrl+C` tuşlarına basın.
+Kart USB üzerinden bağlıyken [http://192.168.7.2:8765/](http://192.168.7.2:8765/) adresini açın (IP: `192.168.7.2`, port: `8765`). Varsayılan mod tam karedir. Arayüzde **İşlem FPS** ve **Kaynak FPS** ayrı gösterilir. Demo [30 FPS kayıtlı video](demo/README.md) ve sentetik IMU kullanır. Durdurmak için terminalde `Ctrl+C` tuşlarına basın.
 
 ## Model
 
