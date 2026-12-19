@@ -15,7 +15,7 @@ Bu klasör modelin eğitim, veri hazırlama ve AM67A derleme betiklerini içerir
 - Eğitim kaynakları RDD2022 D40, COCO val2017 araçları ve Roboflow Speed Bump v3 (CC BY 4.0).
 - Orijinal notebook bölümleri yeniden oluşturulur. Test kaynakları önce ayrılır; bunlarla aynı dosya içeriği veya aynı Roboflow kaynak adına sahip varyantlar eğitimden çıkarılır. Dosya adları çakışabileceğinden bu gruplama muhafazakârdır.
 - Geniş görünüm artırması yalnız eğitim kasis görüntülerine uygulanır; kutular aynı yatay ölçekle dönüştürülür. Yeni eğitim 4.991, geliştirme 884 görüntüdür; iç testteki 666 görüntü korunur (663 benzersiz dosya içeriği).
-- Mevcut checkpoint önceki eğitimin bilgisini taşır. Geliştirme sonuçları yeni, bağımsız bir genel başarı iddiası değildir. Model seçimi jüri pilotundan ve 666 görüntülük iç testten yapılmaz.
+- Mevcut checkpoint önceki eğitimin bilgisini taşır. Bu eğitim oturumundaki epoch/ağırlık seçimi geliştirme COCO AP'siyle yapıldı. Daha sonraki ana/yeni teslim sürümü kararı ise 493/666 iç sonuçlarını kullandı; bu veriler seçim sonrası bağımsız nihai kanıt değildir. Pilot da daha önce incelendiği için yeni kör test sayılmaz.
 
 İlgili oturum betikleri `iyilestirme/` altında saklanır. Bunlar kullanılan yerel WSL dizinlerini içerir: `/tmp/medimotion-work`, `/tmp/medimotion-data`, `/tmp/medimotion-edgeai-yolox` ve `/tmp/medimotion-training-output`. Başka bir makinede çalıştırmadan önce bu yolları uyarlayın. Ham görüntüler ve veri arşivleri repoya eklenmez.
 
