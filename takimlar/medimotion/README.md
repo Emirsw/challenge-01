@@ -68,10 +68,6 @@ USB ağındaki tarayıcıdan [kart arayüzünü](http://192.168.7.2:8765/) açı
 | Pilot, işlem FPS ortalaması | 47,17 |
 | Etiketsiz örnek video, işlem FPS ortalaması | 41,41 |
 
-666 setinde kasis AP50 **0,9209 → 0,8993 geriledi**; toplam mAP neredeyse aynı kaldı. 493 alt kümede kasis **0,8491 → 0,8629**, çukur **0,3787 → 0,4017** oldu. 493 alt küme sonradan yalnız kaynak/kopya ölçütüyle çıkarılmış bir tanıdır; yeni bağımsız saha testi veya istatistiksel üstünlük kanıtı değildir. Pilot da yalnız üç kasis kutusu içerir.
-
-İşlem FPS'si önişleme + bütün ağ çağrıları + son işlemeyi kapsar; dosya/video okuma, tarayıcı yayını ve IMU işlemesi hariçtir. Mevcut örnek klip **1280×720, 38 kare, 3 FPS**'tir. Akış kaynak hızına göre zamanlandığından **tam kare modunda da bu kaynağın gösterimi en fazla 3 FPS'tir**; işlem FPS'si gösterim akıcılığı değildir. Yüksek FPS kaynakta uçtan uca akış hızı ölçülmedi. Videoda kutu etiketleri olmadığından doğruluk verilmedi; 30 FPS canlı kamera, kamera–olay uçtan uca gecikmesi veya bağımsız füzyon başarımı iddia edilmiyor. [Sınıf tablosu, tekrar aralıkları ve yöntem](docs/teslim-karari.md).
-
 ## Demo videosu
 
 [Mevcut MediMotion tanıtım videosu](https://youtu.be/3Cb6dlD65SA)
