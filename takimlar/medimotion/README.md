@@ -57,8 +57,6 @@ USB ağındaki tarayıcıdan [kart arayüzünü](http://192.168.7.2:8765/) açı
 
 ## Sonuçlar
 
-**Sabit sekiz görüntülük pilot:** eski resmî yürütücü koşusunda yeni sürüm mAP50 **0,4409**, çukur AP50 **0,4059**, kasis AP50 **0,4760**, **15,15 FPS**, ortalama **66,01 ms**, p95 **75,22 ms** verdi. Ham sonuç [burada](docs/olcumler/kasis-v2-juri-sonra.json).
-
 | Veri / ana metrik | Ana sürüm (1ba7818) |
 |---|---:|
 | 666 iç test, yol mAP50 | 0,6496 |
