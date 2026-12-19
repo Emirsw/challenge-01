@@ -49,12 +49,12 @@ python3 src/degerlendir_tam.py --cpu --test-seti test-seti --sonuc cpu-sonuc.jso
 - **Başarım metriği:** Çukur ve kasis için mAP@0.5. Hem sınıfı hem kutunun etiketle örtüşmesini ölçer. Araç sınıfı trafik analizi için tasarlanmıştır. Hız ve gecikme ayrıca raporlanır.
 - **Eğitim verisi:** RDD2022 D40 çukur etiketleri (Pascal VOC XML), Roboflow Speed Bump v3 kasis etiketleri (YOLOv8) ve COCO 2017 val2017 otomobil, motosiklet, otobüs ve kamyon etiketleri (COCO JSON). Birleşik COCO verisi 4.984 eğitim, 996 doğrulama ve 666 iç test görselinden oluştu. [RDD2022](https://doi.org/10.6084/m9.figshare.21431547.v1) · [Speed Bump v3](https://universe.roboflow.com/road-safety/speed-bump-tonyt/dataset/3) · [COCO 2017](https://cocodataset.org/#download) · [COCO kullanım koşulları](https://cocodataset.org/#termsofuse)
 - **Jüri test verisi:** Farklı kaynaklardan 8 pilot fotoğraf ve elle çizilmiş 8 COCO kutusu. İki negatif kare gölge, çatlak ve rögar kapağı içerir. [Test seti ve kaynakları](test-seti/README.md)
-- **Eğitim:** Kaggle’da Tesla T4 ile 50 epoch, 16 görüntülük batch ve karma hassasiyetle ince ayar yapıldı. En iyi doğrulama ağırlığı ONNX’e aktarıldı. [Veri hazırlama betiği](training/veri_hazirla.py)
+- **Eğitim:** İlk model Kaggle’da Tesla T4 ile 50 epoch ve batch 16 ile eğitildi. Kasis iyileştirmesinde bu checkpoint, RTX 4060 üzerinde batch 64 ile 12 tur daha ince ayarlandı; geliştirme COCO AP değerine göre en iyi yeni checkpoint seçildi. Bölümler arasında kaynak adı/içerik çakışmaları muhafazakâr biçimde elendi; 4.991 eğitim, 884 geliştirme görüntüsü kullanıldı. İç testteki 666 görüntü yeni eğitimde kullanılmadı. [Deney ve eğitim akışı](training/README.md)
 - **Hızlandırıcıya derleme:** TI EdgeAI TIDL Tools 11_00_06_00 ile x86 Linux’ta AM67A için INT8 derleme yapıldı. [TI araçları](https://github.com/TexasInstruments/edgeai-tidl-tools)
-- **TIDL ve CPU görevleri:** Kart günlüğünde 251/251 ONNX düğümü tek TIDL alt grafiğinde çalıştı. Video okuma, boyutlandırma, kutu koordinatlarının dönüşümü ve olay eşleştirme CPU’da yürütülür. Canlı video gösterimindeki parçalı mod ayrıca pencereler arası kutuları birleştirir.
+- **TIDL ve CPU görevleri:** Ağın 251 ONNX düğümü tek TIDL alt grafiğine derlenir. Video okuma, boyutlandırma, kutu koordinatlarının dönüşümü ve olay eşleştirme CPU’da yürütülür. Tam kare çıkarımı, geniş görüntülerde letterbox ve kareye ölçeklenmiş görünümleri birleştirir; kare görüntülerde bir çağrı kullanır. Canlı gösterimdeki parçalı mod da çözünürlüğe göre ölçeklenir ve sınıf bazında kutuları birleştirir. Bildirilen kare süresi bütün görünümleri kapsar.
 - **Başlangıç modeli:** COCO ön eğitimli TI YOLOX-Nano-Lite. YOLOX uygulama kodu Apache-2.0 lisanslıdır. Başlangıç ağırlığının dosyaya özgü lisans beyanı ayrıca doğrulanmalı. [TI kodu ve lisansı](https://github.com/TexasInstruments/edgeai-yolox) · [Başlangıç ağırlığı](https://software-dl.ti.com/jacinto7/esd/modelzoo/latest/models/vision/detection/coco/edgeai-yolox/yolox_nano_ti_lite_26p1_41p8_checkpoint.pth)
 
-## Sonuçlar
+## Önceki sürümün arşivlenmiş iç test sonucu
 
 | Ölçüm | Değer |
 |---|---:|

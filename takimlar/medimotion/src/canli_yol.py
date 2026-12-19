@@ -11,6 +11,7 @@ import cv2
 import numpy as np
 import onnxruntime as ort
 from parcali_test import detect
+from tam_kare import infer_full_frame
 
 ROOT = Path(__file__).resolve().parent
 MODEL = ROOT.parent / 'model' / 'yolox'
@@ -39,18 +40,8 @@ def system_metrics():
         return 0.0, 0.0
 
 def detect_full_frame(session, image):
-    h, w = image.shape[:2]
-    ratio = min(416 / w, 416 / h)
-    rw, rh = max(1, int(w * ratio)), max(1, int(h * ratio))
-    canvas = np.full((416, 416, 3), 114, dtype=np.uint8)
-    canvas[:rh, :rw] = cv2.resize(image, (rw, rh), interpolation=cv2.INTER_LINEAR)
-    tensor = np.ascontiguousarray(canvas.transpose(2, 0, 1)[None], dtype=np.float32)
-    output = session.run(None, {"images": tensor})[0].reshape(-1, 6)
-    boxes = []
-    for x1, y1, x2, y2, score, cls in output:
-        if int(cls) in (0, 1) and score >= .30:
-            boxes.append((float(x1/ratio), float(y1/ratio), float(x2/ratio),
-                          float(y2/ratio), float(score), int(cls)))
+    boxes = [row for row in infer_full_frame(session, image, score_threshold=.30)
+             if row[5] in (0, 1)]
     return boxes, 1.0
 
 HTML = """<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MediMotion | Edge AI</title>
@@ -89,6 +80,7 @@ class Model:
             raise RuntimeError('TIDL etkin değil')
         self.name = self.session.get_inputs()[0].name
         self.last_tidl_ms = 0.0
+        self.frame_tidl_ms = 0.0
         self.subgraphs = 0
 
     def run(self, _, feed):
@@ -100,6 +92,7 @@ class Model:
         if ns <= 0:
             raise RuntimeError('TIDL alt grafik süresi doğrulanamadı')
         self.last_tidl_ms = ns / 1e6
+        self.frame_tidl_ms += self.last_tidl_ms
         self.subgraphs = len(starts)
         return [np.asarray(y).reshape(-1,6)]
 
@@ -176,7 +169,8 @@ class Handler(BaseHTTPRequestHandler):
                     shock_count = 0
                 start = time.monotonic()
                 mode = __import__('urllib.parse', fromlist=['parse_qs']).parse_qs(urlsplit(self.path).query).get('mode', ['window'])[0]
-                boxes,_ = detect(model, im) if mode == 'window' else detect_full_frame(model.session, im)
+                model.frame_tidl_ms = 0.0
+                boxes,_ = detect(model, im) if mode == 'window' else detect_full_frame(model, im)
                 elapsed_video = (i % max(frame_count, 1)) / fps
                 shock = any(abs(elapsed_video - t) <= .45 for t in (2.8, 6.2, 10.4, 14.0))
                 peak = 1.48 + .12 * np.sin(i * .31) if shock else 1.0 + .025 * np.sin(i * .19)
@@ -198,7 +192,7 @@ class Handler(BaseHTTPRequestHandler):
                     events.append({'time': f'{elapsed_video:05.1f}s', 'text': event_text, 'badge': badge})
                 status = f'Kare {i+1:02d} | {elapsed_video:.1f} sn | IMU {peak:.2f} g'
                 cpu_pct, memory_pct = system_metrics()
-                tidl_ms = model.last_tidl_ms
+                tidl_ms = model.frame_tidl_ms
                 subgraph_count = model.subgraphs
                 with state_lock:
                     state.update(frame=i+1, fps=(i+1)/max(time.monotonic()-start_run, .001), g=float(peak),

@@ -8,33 +8,60 @@ import numpy as np
 import onnxruntime as ort
 
 
-def detect(session, image):
-    h, w = image.shape[:2]
-    scale = min(1.0, w / 1900, h / 1150)
-    found = []
+def road_windows(w, h):
+    """Referans yol pencerelerini tüm kare boyutuna ölçekle ve sağ kenarı kapsa."""
+    if w < 1 or h < 1:
+        raise ValueError("Görüntü boyutları pozitif olmalı.")
+    seen = set()
     for width, top in ((700, 650), (450, 700), (450, 820)):
-        for left in range(250, 1900 - width + 1, width // 2):
-            x0, y0 = round(left * scale), round(top * scale)
-            x1 = round((left + width) * scale)
-            y1 = round(min(top + width * 3 // 4, 1150) * scale)
-            crop = image[y0:y1, x0:x1]
-            if not crop.size:
-                continue
-            ch, cw = crop.shape[:2]
-            r = min(416 / cw, 416 / ch)
-            rh, rw = max(1, int(ch * r)), max(1, int(cw * r))
-            pad = np.full((416, 416, 3), 114, np.uint8)
-            pad[:rh, :rw] = cv2.resize(crop, (rw, rh))
-            tensor = np.ascontiguousarray(pad.transpose(2, 0, 1)[None], dtype=np.float32)
-            for a, b, x, y, score, label in session.run(None, {"images": tensor})[0]:
-                if int(label) in (0, 1) and score > 0.30:
-                    found.append([float(a / r + x0), float(b / r + y0),
-                                  float(x / r + x0), float(y / r + y0), float(score), int(label)])
-    if not found:
-        return [], scale
-    boxes = [[a, b, x-a, y-b] for a, b, x, y, _, _ in found]
-    indices = cv2.dnn.NMSBoxes(boxes, [row[4] for row in found], 0.30, 0.30)
-    return [found[int(k)] for k in np.asarray(indices).ravel()], scale
+        lefts = list(range(250, 1900 - width + 1, width // 2))
+        lefts.append(1900 - width)
+        for left in lefts:
+            x0, y0 = round(left * w / 1900), round(top * h / 1150)
+            x1 = round((left + width) * w / 1900)
+            y1 = round(min(top + width * 3 // 4, 1150) * h / 1150)
+            window = (x0, y0, x1, y1)
+            if x1 > x0 and y1 > y0 and window not in seen:
+                seen.add(window)
+                yield window
+
+
+def classwise_nms(found):
+    """Örtüşen çukur ve kasis kutuları birbirini bastırmamalı."""
+    keep = []
+    for label in (0, 1):
+        rows = [row for row in found if row[5] == label]
+        if not rows:
+            continue
+        boxes = [[a, b, x-a, y-b] for a, b, x, y, _, _ in rows]
+        indices = cv2.dnn.NMSBoxes(boxes, [row[4] for row in rows], 0.30, 0.30)
+        keep.extend(rows[int(k)] for k in np.asarray(indices).ravel())
+    return sorted(keep, key=lambda row: row[4], reverse=True)
+
+
+def detect(session, image):
+    if image is None or image.ndim != 3 or image.shape[2] != 3 or not image.size:
+        raise ValueError("Üç kanallı, boş olmayan BGR görüntü gerekli.")
+    h, w = image.shape[:2]
+    scale = min(w / 1900, h / 1150)
+    found = []
+    for x0, y0, x1, y1 in road_windows(w, h):
+        crop = image[y0:y1, x0:x1]
+        if not crop.size:
+            continue
+        ch, cw = crop.shape[:2]
+        r = min(416 / cw, 416 / ch)
+        rh, rw = max(1, int(ch * r)), max(1, int(cw * r))
+        pad = np.full((416, 416, 3), 114, np.uint8)
+        pad[:rh, :rw] = cv2.resize(crop, (rw, rh))
+        tensor = np.ascontiguousarray(pad.transpose(2, 0, 1)[None], dtype=np.float32)
+        for a, b, x, y, score, label in session.run(None, {"images": tensor})[0]:
+            if int(label) in (0, 1) and score > 0.30:
+                a, x = np.clip([a / r + x0, x / r + x0], x0, x1)
+                b, y = np.clip([b / r + y0, y / r + y0], y0, y1)
+                if x > a and y > b:
+                    found.append([float(a), float(b), float(x), float(y), float(score), int(label)])
+    return classwise_nms(found), scale
 
 
 def main():

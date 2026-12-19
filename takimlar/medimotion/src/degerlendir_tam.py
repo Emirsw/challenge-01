@@ -13,6 +13,7 @@ from pycocotools.coco import COCO
 
 from degerlendir import CLASSES, MODEL, TidlDetector, average_precision
 from yolox_algilayici import on_isleme
+from tam_kare import infer_full_frame
 
 
 def main():
@@ -53,15 +54,12 @@ def main():
                 model.calls = 0
 
         start = perf_counter()
-        tensor, _ = on_isleme(image, giris_tipi="tensor(float)")
-        output = model.run(None, {input_name: tensor})[0]
-        ratio = 416 / max(image.shape[:2])
-        for x1, y1, x2, y2, score, label in np.asarray(output).reshape(-1, 6):
+        for x1, y1, x2, y2, score, label in infer_full_frame(model, image, input_name):
             if int(label) not in range(len(CLASSES)) or score < 0.05:
                 continue
             predictions.append({
                 "image_id": image_id, "category_id": class_ids[int(label)],
-                "bbox": [float(v / ratio) for v in (x1, y1, x2 - x1, y2 - y1)],
+                "bbox": [float(v) for v in (x1, y1, x2 - x1, y2 - y1)],
                 "score": float(score),
             })
         times.append((perf_counter() - start) * 1000)
