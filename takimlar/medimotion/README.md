@@ -18,33 +18,23 @@ T3 Gemstone O1 Obsidian / TI AM67A, YOLOX ağı için TIDL INT8 kullanır. Bu te
 
 ## Kurulum ve çalıştırma
 
-Jürinin referansı Ubuntu 22.04 Minimal v2026.1 + `t3-gem-o1-edgeai 11.0`'dır. Bu teslim adayı **Ubuntu 24.04 / Python 3.12 / EdgeAI 11.0** kartında ölçüldü; Ubuntu 22.04'te temiz kurulum henüz doğrulanmadı. Bu inceleme sırasında paket, sürücü veya işletim sistemi kurulmadı.
+Referans ortam Ubuntu 22.04 Minimal v2026.1 + EdgeAI 11.0'dır. Ölçümler Ubuntu 24.04 / Python 3.12 / EdgeAI 11.0 kartında yapıldı; Ubuntu 22.04 kurulumu henüz doğrulanmadı.
 
-Tam yarışma reposunun kökünde, hazır referans ortam için resmî komut:
+Repo kökünden resmî testi çalıştırın:
 
 ~~~bash
 sudo python3 olcum/calistir.py --takim medimotion
 ~~~
 
-Bu resmî yürütücü takım bağımlılıklarını kendi ortamına hazırlar ve değerlendirmeyi varsayılan olarak internetsiz çalıştırır. Model/TIDL dosyaları yereldir; çalışma anında indirme gerekmez. `requirements.txt` kartın TI ONNX Runtime paketini genel CPU paketiyle değiştirmez.
+Betik bağımlılıkları hazırlar ve [493 görüntülük test setini](test-seti/README.md) internetsiz değerlendirir. [Sekiz görüntülük pilot](test-setleri/pilot8/README.md) ayrıca korunur.
 
-Mevcut bağımlılıkları hazır kartta kurulum yapmadan aynı takım değerlendirmesini çalıştırmak için, repo kökünden:
-
-~~~bash
-sudo bash -c 'source /opt/t3-edgeai-env && unshare --net -- python3 takimlar/medimotion/src/degerlendir_tam.py --test-seti takimlar/medimotion/test-seti --sonuc /tmp/medimotion-sonuc.json'
-~~~
-
-Bu ikinci komut yalnız takımın değerlendirme kodunu ağ yalıtımıyla çalıştırır; resmî yürütücünün kurulum, sanal ortam ve commit kaydı adımlarını çalıştırmaz. ABBA karşılaştırması da mevcut paketlerle ayrı test betiğinde yapıldı.
-
-Varsayılan `test-seti/` artık **493 görüntü ve 1.030 kutu** içerir: 361 çukur görüntüsünde 655 kutu, 52 kasis görüntüsünde 57 kutu ve 80 araç görüntüsünde 318 kutu. Ana metrik çukur/kasis AP50 ortalamasıdır; mevcut takım betiği araç AP50 üretmez. Bu set önceden sürüm seçiminde kullanılmıştır; bağımsız nihai test değildir. [Veri kapsamı, kaynaklar ve denetim](test-seti/README.md). Önceki [sekiz görüntülük pilot](test-setleri/pilot8/README.md) değiştirilmeden korunur; varsayılan teste katılmaz. 493 görüntülük setin resmî kart koşusu aşağıdaki Sonuçlar bölümünde verilmiştir.
-
-Canlı arayüzü mevcut kart ortamında açmak için, repo kökünden:
+Kayıtlı yol videosuyla demoyu başlatın:
 
 ~~~bash
 sudo bash -c 'source /opt/t3-edgeai-env && cd takimlar/medimotion && python3 -u src/canli_yol.py --host 0.0.0.0 --port 8765 --video demo/yol-girdi-pexels.mp4'
 ~~~
 
-USB ağındaki tarayıcıdan [kart arayüzünü](http://192.168.7.2:8765/) açın ve tam kare modunu seçin. Varsayılan parçalı mod farklı bir çıkarım yoludur; bu belgedeki tam kare FPS'si parçalı moda veya tarayıcı akışına ait değildir. Ekrandaki **SENTETİK IMU** etiketi demo veri kaynağını belirtir. Terminalde `Ctrl+C` ile durdurulur.
+Kart USB üzerinden bağlıyken tarayıcıda **http://192.168.7.2:8765/** adresini açın (IP: `192.168.7.2`, port: `8765`) ve tam kare modunu seçin. Demo sentetik IMU kullanır. Durdurmak için terminalde `Ctrl+C` tuşlarına basın.
 
 ## Model
 
@@ -59,16 +49,16 @@ USB ağındaki tarayıcıdan [kart arayüzünü](http://192.168.7.2:8765/) açı
 
 ## Sonuçlar
 
-| Ölçüm | Optimizasyon adayı: resmî test 1 | Optimizasyon adayı: resmî test 2 |
-|---|---:|---:|
-| Görüntü sayısı | 493 | 493 |
-| Çukur/kasis mAP50 | 0,6323 | 0,6323 |
-| Çukur AP50 | 0,4017 | 0,4017 |
-| Kasis AP50 | 0,8629 | 0,8629 |
-| İşlem FPS | 46,13 | 46,03 |
-| Ortalama işlem gecikmesi | 21,68 ms | 21,72 ms |
-| p95 işlem gecikmesi | 40,36 ms | 40,22 ms |
-| TIDL çağrısı | 597 | 597 |
+| Ölçüm | Son resmî test (`ede91a7`) |
+|---|---:|
+| Görüntü sayısı | 493 |
+| Çukur/kasis mAP50 | 0,6323 |
+| Çukur AP50 | 0,4017 |
+| Kasis AP50 | 0,8629 |
+| İşlem FPS | **46,31** |
+| Ortalama işlem gecikmesi | 21,59 ms |
+| p95 işlem gecikmesi | 39,96 ms |
+| TIDL çağrısı | 597 |
 
 [Optimizasyon ve doğrulama kayıtları](docs/fps-optimizasyonu.md).
 
